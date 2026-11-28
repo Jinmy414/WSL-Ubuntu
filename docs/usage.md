@@ -52,9 +52,10 @@ WSLg 可以把已安装的 Linux 应用直接显示为 Windows 窗口。按 **Wi
 
 **1. 在 Windows PowerShell 里选择 Ubuntu。** 运行 `wsl.exe --list --verbose`，按自己的情况继续。
 
-- **已有 Ubuntu 且 VERSION 为 2**：记下 NAME 列的完整名称。例如名称是 `Ubuntu-DS`，运行 `wsl.exe -d Ubuntu-DS` 进入它。下文 PowerShell 示例中的 `-d` 后都填写这个实际名称；星号标出的默认发行版无需更改。
-- **尚未安装 WSL**：以管理员身份打开 PowerShell，运行 `wsl.exe --install` 安装 WSL 和默认的 Ubuntu。如果 Windows 提示重启，请重启并登录，再从「开始」打开 **Ubuntu** 继续初始化。
-- **已安装 WSL，但没有 Ubuntu**：在 PowerShell 运行 `wsl.exe --install -d Ubuntu`。如果安装后没有自动弹出 Ubuntu 终端，运行 `wsl.exe -d Ubuntu` 打开它。[微软 WSL 安装说明](https://learn.microsoft.com/zh-cn/windows/wsl/install)
+- **已有 Ubuntu 且 VERSION 为 2** 时，记下 NAME 列的完整名称。例如名称是 `Ubuntu-DS`，运行 `wsl.exe -d Ubuntu-DS` 进入它。下文 PowerShell 示例中的 `-d` 后都填写实际名称，星号标出的默认发行版可以照常使用。
+- **尚未安装 WSL** 时，以管理员身份打开 PowerShell，运行 `wsl.exe --install` 安装 WSL 和默认的 Ubuntu。如果 Windows 提示重启，请重启并登录，再从「开始」打开 **Ubuntu** 继续初始化。
+- **已有 WSL、尚未安装 Ubuntu** 时，在 PowerShell 运行 `wsl.exe --install -d Ubuntu --version 2`。如果安装后没有自动弹出 Ubuntu 终端，运行 `wsl.exe -d Ubuntu` 打开它。[微软 WSL 安装说明](https://learn.microsoft.com/zh-cn/windows/wsl/install)
+- **已有 Ubuntu 显示 VERSION 1** 时，WSLg 需要 WSL 2。要保留原来的 Ubuntu，可在当前版 WSL 运行 `wsl.exe --install -d Ubuntu-26.04 --name Ubuntu-Apps --version 2`，把 `Ubuntu-Apps` 换成尚未使用的名称。如果希望转换原发行版，请先备份文件，再按微软的说明操作。[WSL 版本转换](https://learn.microsoft.com/zh-cn/windows/wsl/basic-commands#set-wsl-version-to-1-or-2)
 
 **2. 在 Ubuntu 终端安装计算器。** 新装的 Ubuntu 首次启动时会请你创建普通 Linux 用户并设置密码。看到 Linux 命令提示符后，用该用户运行下面两行。若 `sudo` 提示输入密码，请输入这个 Linux 用户的密码；输入时屏幕不会显示字符。
 
@@ -101,6 +102,6 @@ wsl.exe -d Ubuntu-DS --cd "D:\工作资料" --exec gnome-text-editor --standalon
 wsl.exe -d Ubuntu-DS --exec env GDK_BACKEND=wayland WAYLAND_DISPLAY=/mnt/wslg/runtime-dir/wayland-0 gnome-text-editor --standalone
 ```
 
-如果使用的是 Ubuntu-DS 工作站，可以打开 **Ubuntu-DS Console** 回到完整 GNOME 桌面。控制台关机或按默认设置关窗会停止同一发行版，请先保存独立应用中的工作。
+**Ubuntu-DS Console** 连接名为 `Ubuntu-DS` 的发行版。若在另一个 Ubuntu 实例中安装应用，应用和文件会保存在所选实例里。在控制台关机或按默认设置关窗会停止 `Ubuntu-DS`，请先保存在该发行版中打开的工作。
 
 [连接和网络排查](troubleshooting.md) · [返回项目首页](../README.md)

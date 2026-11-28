@@ -21,6 +21,7 @@
 | 打开终端、检查 GPU 或关机 | [控制台操作](docs/usage.md) |
 | 备份 Ubuntu 系统和文件 | [选择 VHDX 或 TAR](docs/usage.md#备份发行版) · [恢复到独立副本](docs/usage.md#验证备份能否恢复) |
 | 在 Windows 桌面单独使用 Ubuntu 应用 | [从「开始」菜单启动](docs/usage.md#直接打开一个-ubuntu-应用) |
+| 用 Ubuntu 编辑器写一份 Windows 笔记 | [新建、保存并读回笔记](docs/usage.md#从-windows-打开一份文件) |
 | 排查桌面连接和网络问题 | [连接诊断](docs/troubleshooting.md) |
 | 了解完整桌面和单应用各自怎样连接 | [连接示意图](docs/architecture.md) |
 | 更新已有工作站 | [升级与回退](docs/installation.md#升级与回退) · [更新记录](CHANGELOG.md) |

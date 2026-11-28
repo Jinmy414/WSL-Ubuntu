@@ -98,13 +98,29 @@ wsl.exe -d Ubuntu --exec gnome-calculator
 
 ### 从 Windows 打开一份文件
 
-已安装 GNOME 文本编辑器时，可以从 PowerShell 直接打开 Windows 上的文本文件。例如，要编辑 `D:\工作资料\笔记.txt`，运行下面的命令。将发行版名称、目录和文件名换成自己的。
+**1. 安装编辑器。** 在 Windows PowerShell 里，把下面的 `Ubuntu` 换成你安装计算器时使用的发行版名称（可用 `wsl.exe --list --verbose` 查看）。若 `sudo` 询问密码，输入该 Ubuntu 普通用户的密码。
 
 ```powershell
-wsl.exe -d Ubuntu-DS --cd "D:\工作资料" --exec gnome-text-editor --standalone "笔记.txt"
+$ubuntu = 'Ubuntu'
+wsl.exe -d $ubuntu -- sudo apt update
+wsl.exe -d $ubuntu -- sudo apt install --no-install-recommends gnome-text-editor
 ```
 
-编辑器会在独立窗口中打开。按 **Ctrl+S** 保存后，从 Windows 再次打开同一文件即可看到修改。
+**2. 新建一份 Windows 笔记。** 在同一个 PowerShell 窗口运行以下命令。笔记保存在 Windows 用户目录的「Ubuntu 笔记」文件夹中，文件名带有创建时间。
+
+```powershell
+$dir = Join-Path $env:USERPROFILE 'Ubuntu 笔记'
+$name = '第一份笔记 {0}.txt' -f (Get-Date -Format 'yyyyMMdd-HHmmssfff')
+$null = New-Item -ItemType Directory -Path $dir -Force -ErrorAction Stop
+$note = New-Item -ItemType File -Path $dir -Name $name -ErrorAction Stop
+wsl.exe -d $ubuntu --cd "$dir" --exec gnome-text-editor --standalone "$name"
+```
+
+**3. 保存并读回。** 在弹出的编辑器窗口输入一行文字，按 **Ctrl+S**，然后关闭该窗口。回到刚才的 PowerShell，运行以下命令。看到刚输入的那一行，就确认修改已保存到 Windows 文件。
+
+```powershell
+Get-Content -LiteralPath $note.FullName -Encoding UTF8
+```
 
 ### 从 PowerShell 打开文本编辑器
 

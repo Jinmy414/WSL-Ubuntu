@@ -75,15 +75,17 @@ Windows 安装程序默认使用 ZIP 内的 `bin\UbuntuDS-Console.exe`，创建�
 
 ## 首次连接
 
-双击 Windows 桌面的 **Ubuntu-DS Console**，等待 GNOME 和 RDP 中继就绪。输入配置 GNOME 时设置的 RDP 用户名和密码。看到 GNOME 桌面后，即可打开 Ubuntu 应用。
+双击 Windows 桌面的 **Ubuntu-DS Console**。看到「请在远程桌面窗口完成登录」时，在 Windows 远程桌面提示框中输入配置 GNOME 时设置的 **RDP 用户名和密码**。安装软件时使用的 `sudo` 密码属于 Linux 用户。看到带 Dock 的 GNOME 桌面后，首次登录即已完成。
 
-遇到自签名证书提示时，可先查看本机证书指纹，再与远程桌面提示中的证书指纹核对。
+若提示验证证书，打开远程桌面提示中的证书详情，查看 SHA-1 指纹。可以与 Ubuntu 安装末尾输出的指纹核对，也可以在 Ubuntu-DS 的默认桌面用户终端重新读取本地证书。
 
 ```bash
 openssl x509 -in ~/.local/share/gnome-remote-desktop/ubuntu-ds.crt -noout -fingerprint -sha1
 ```
 
-如果一直停在连接界面，打开「帮助 → 运行连接诊断」，按[连接排查指南](troubleshooting.md)核对失败的步骤。
+指纹一致后再确认连接。若不一致，先取消并核对连接目标是否为 `127.0.0.1:3393`，以及是否查看了当前 Ubuntu-DS 的证书。如果提示凭据无效，重新输入配置 GNOME 时设置的账号；确实忘记凭据时，可重新运行 Ubuntu 端安装脚本来重设凭据。在包含 `setup` 的安装目录打开 PowerShell，运行 `wsl.exe -d Ubuntu-DS -- bash ./setup/install-guest-desktop.sh --reset-rdp-credentials --skip-clash`，按提示设置新的 RDP 凭据，再点「连接桌面」。
+
+一直没出现登录窗口时，选择「帮助 → 运行连接诊断」，按[诊断输出](troubleshooting.md#控制台无法进入桌面)区分发行版状态、桌面服务和 Windows 握手问题。已进入桌面后掉线，见[桌面断线后重连](troubleshooting.md#桌面断线后重连)。
 
 ## 陶橙桌面与 ChatGPT
 

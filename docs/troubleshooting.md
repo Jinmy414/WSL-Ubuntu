@@ -2,12 +2,24 @@
 
 ## 控制台无法进入桌面
 
-运行 `bin\ds-doctor.cmd`。检查输出依次确认 WSL、Ubuntu 路由、代理同步、GNOME 桌面服务、IPv4 中继和 Windows 本机 RDP 握手。安装阶段可以先重跑[安装前检查](installation.md#安装前检查)。
+在控制台选择「帮助 → 运行连接诊断」，也可以从安装目录运行 `bin\ds-doctor.cmd`。按下面的顺序找到与你的输出相符的一项，处理后再运行诊断。
 
-- 需要在 Windows 远程桌面客户端独立连接时，运行 `bin\ds-desktop.cmd`。
-- 从控制台帮助菜单打开连接日志，或查看 `%LOCALAPPDATA%\UbuntuDS\connection.log`。
-- 若发现其他程序占用 `127.0.0.1:3393`，先关闭或调整对应程序，再重试。Ubuntu 内部的 GNOME Remote Desktop 使用端口 `3391`，由本地 IPv4 中继接入。
-- 默认关闭控制台窗口会停止 `Ubuntu-DS`。关窗前请保存 Ubuntu 中的工作；按 Esc 可退出全屏。
+1. **发行版已停止。** 看到 `[WSL] Ubuntu-DS 已关机。` 时，诊断会在这里结束。打开 **Ubuntu-DS Console** 或点击「连接桌面」，等启动后再检查。如果显示 `Windows 未注册 Ubuntu-DS。`，先回到[安装指南](installation.md)确认发行版名称和安装进度。
+2. **Ubuntu 正在运行，桌面服务尚未就绪。** 看到 `[桌面] GNOME Shell 或远程桌面服务未就绪。` 时，在 PowerShell 运行下面的第一条命令，查看两个用户服务各自的状态。看到 `[桌面] IPv4 中继未运行。` 时，运行第二条检查系统服务。刚启动时可稍候再点「连接桌面」。如果提示找不到服务单元，或服务持续失败，先做[安装前检查](installation.md#安装前检查)，再核对 [GNOME 配置步骤](installation.md#配置-gnome-和-windows-控制台)。
+
+   ```powershell
+   wsl.exe -d Ubuntu-DS -- systemctl --user --no-pager status ds-shell-headless.service gnome-remote-desktop-headless.service
+   wsl.exe -d Ubuntu-DS -- systemctl --no-pager status ds-rdp-v4.service
+   ```
+
+3. **服务已启动，Windows 握手失败。** 看到 `[RDP] Windows 本地端口 3393 握手失败。` 时，继续看下一行。如果显示「Windows 未发现端口监听」，检查 Ubuntu 的 IPv4 中继和 WSL 本地端口转发。在 PowerShell 运行 `wsl.exe -d Ubuntu-DS -- ss -ltn` 查看 Ubuntu 侧监听端口。应由中继监听 `127.0.0.1:3393` 并转发到 `[::1]:3391`。如果显示「端口已有监听」，在 PowerShell 运行 `Get-NetTCPConnection -LocalPort 3393 -State Listen | Select-Object LocalAddress,OwningProcess`，按进程号确认监听者。若确认是其他应用占用，调整该应用后再点「连接桌面」。
+4. **Windows 握手成功，仍停在登录窗口。** 看到 `[RDP] Windows 本地端口 3393 握手成功。` 表示本机 RDP 端点已经响应，诊断到此尚未验证账号或证书。在远程桌面窗口使用配置 GNOME 时设置的 RDP 凭据；若出现证书提示，按[首次连接](installation.md#首次连接)核对指纹。需要单独查看客户端提示时，可从安装目录运行 `bin\ds-desktop.cmd`。
+
+### 桌面断线后重连
+
+控制台显示「桌面连接中断，正在重试…」时，保持窗口打开，等待它重新连接现有会话。若提示「远程桌面连接失败」，点「连接桌面」重试；仍失败时，从「帮助 → 查看连接日志」查看最近一次尝试停在哪一步。日志位于 `%LOCALAPPDATA%\UbuntuDS\connection.log`。
+
+普通重连会让 Ubuntu-DS 继续运行。默认关闭整个控制台窗口或选择「关机」会停止发行版，也会结束其中的应用。需要关机时先保存 GNOME 桌面及独立 WSLg 窗口里的工作。只想退出全屏时按 Esc。
 
 ## Ubuntu 应用的代理未生效
 

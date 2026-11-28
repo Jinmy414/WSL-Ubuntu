@@ -1,14 +1,14 @@
 # 安装 WSL-Ubuntu
 
-在 Windows 11 上使用 WSL 2 和 Windows 远程桌面客户端（`mstsc.exe`）连接专用的 Ubuntu 26.04 LTS 发行版 `Ubuntu-DS`。第一次安装推荐使用图形向导。需要分别配置 Windows 和 Ubuntu 两端时，直接跳到 [ZIP 手动安装](#使用-zip-手动安装)。
+准备一台可联网的 Windows 11 x64（Intel 或 AMD）电脑。首次安装需要下载 Ubuntu 和桌面组件。控制台通过 WSL 2 和 Windows 远程桌面客户端（`mstsc.exe`）连接专用的 Ubuntu 26.04 LTS 发行版 `Ubuntu-DS`。第一次安装推荐使用图形向导。需要分别配置 Windows 和 Ubuntu 两端时，直接跳到 [ZIP 手动安装](#使用-zip-手动安装)。
 
 ## 使用安装向导
 
 1. 从 [v2.1.0 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.0) 下载并运行 **WSL-Ubuntu-2.1.0-Setup.exe**。
-2. 在「安装位置」选择 Windows 控制台目录。新建 Ubuntu-DS 时，为虚拟磁盘选择空目录。若向导显示已有 Ubuntu-DS 的磁盘位置，它将复用该发行版。
+2. 在「安装位置」选择 Windows 控制台目录。新建 Ubuntu-DS 时，为虚拟磁盘选择空目录。两处都使用本地盘符路径，各自独立，例如 `D:\UbuntuDS\App` 和 `D:\UbuntuDS\Data`。若向导显示已有 Ubuntu-DS 的磁盘位置，它将复用该发行版。
 3. 在「附加功能」勾选需要的应用，也可以全部取消。CC Switch、Clash Verge Rev、ChatGPT 桌面端和 OpenAI Codex CLI 安装在 Ubuntu 中。可勾选「陶橙桌面外观」应用壁纸、Dock 和系统动效。Codex CLI 首次使用时需要登录。
-4. 开始安装，按提示完成 Ubuntu 配置。创建普通用户时设置 Linux 密码，遇到 `sudo` 提示就输入这个密码，输入时终端不会显示字符。配置 GNOME 远程桌面时，记下单独设置的 RDP 用户名和密码。
-5. 进度停住时，展开「查看详细信息」查看当前步骤。若提示重启 Windows，重启并登录后再次打开安装器。安装完成后转到[首次连接](#首次连接)。
+4. 开始安装。向导显示「需要处理」时，点击当前步骤提供的按钮，例如「启用 WSL」或「安装 GNOME 桌面」。按提示创建普通 Linux 用户并设置密码，出现 Linux 命令提示符后输入 `exit` 返回向导。稍后遇到 `sudo` 提示时使用这个密码，输入时终端不会显示字符。
+5. 配置 GNOME 时，记下单独设置的远程桌面（RDP）用户名和密码。进度停住时，展开「查看详细信息」。处理完提示后可点「重新检查」。若提示重启 Windows，重启并登录后再次打开安装器。安装完成后转到[首次连接](#首次连接)。
 
 <details><summary>查看安装向导实拍</summary>
 
@@ -36,7 +36,7 @@ wsl.exe --install Ubuntu-26.04 --name Ubuntu-DS
 wsl.exe --list --verbose
 ```
 
-首次打开 Ubuntu 时，按提示创建可使用 `sudo` 的普通用户并设置 Linux 密码。WSL 安装与发行版要求见官方说明。 [Canonical 安装文档](https://ubuntu.com/wsl/docs/latest/howto/install-ubuntu-wsl2/)
+首次打开 Ubuntu 时，按提示创建可使用 `sudo` 的普通用户并设置 Linux 密码。看到 Linux 命令提示符后输入 `exit` 回到 PowerShell，再继续安装前检查。[Canonical 安装文档](https://ubuntu.com/wsl/docs/latest/howto/install-ubuntu-wsl2/)
 
 需要显式配置 Windows 共享网络时，将下载包的 `setup\wslconfig.example` 中的设置合并到 Windows 用户目录的 `.wslconfig`。设置作用于该用户的全部 WSL 2 实例。保存工作并退出所有 WSL 会话后运行 `wsl.exe --shutdown`，再次启动时读取新设置。 [Microsoft WSL 配置文档](https://learn.microsoft.com/zh-cn/windows/wsl/wsl-config)
 

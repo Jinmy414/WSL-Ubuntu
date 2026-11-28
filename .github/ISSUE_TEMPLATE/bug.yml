@@ -14,7 +14,8 @@ body:
       label: 问题发生在哪个环节
       options:
         - 环境检查或安装
-        - 启动、RDP 登录或重连
+        - 完整 GNOME 桌面的 RDP 登录或重连
+        - WSLg 单应用或 Windows「开始」菜单
         - Windows 代理同步
         - 控制台操作
         - 其他
@@ -24,7 +25,7 @@ body:
     id: environment
     attributes:
       label: 运行环境
-      description: 请注明 Windows、WSL、Ubuntu 版本及项目的提交或版本。网络相关问题可注明 WSL 网络模式与代理开启状态。
+      description: 请注明 Windows、WSL 和 Ubuntu 版本。用过项目安装器或 ZIP 时请写明版本号。仅使用 WSLg 时请写明应用名称和发行版的 WSL 版本（1 或 2）。
     validations:
       required: true
   - type: textarea
@@ -45,5 +46,5 @@ body:
     id: diagnostics
     attributes:
       label: 已脱敏的诊断摘要
-      description: 可提供 bin/ds-doctor.cmd 的相关输出或连接日志中的短片段。
+      description: 完整桌面可附上 bin/ds-doctor.cmd 的相关结果。WSLg 问题请说明「开始」菜单能否找到应用，以及从对应 Ubuntu 终端运行应用时能否打开窗口。
       render: text

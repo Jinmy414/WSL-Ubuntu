@@ -22,3 +22,17 @@ jobs:
         with:
           lycheeVersion: v0.24.2
           args: --offline --include-fragments --no-progress './**/*.md'
+
+  public-downloads:
+    # A release candidate may refer to assets that have not been published yet.
+    if: github.repository == 'Jinmy414/WSL-Ubuntu' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify homepage downloads against the public release
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/check-downloads.py

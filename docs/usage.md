@@ -58,7 +58,7 @@ WSLg 将应用窗口显示在 Windows 桌面上，可以用 **Alt+Tab** 在它�
 
 ```bash
 sudo apt update
-sudo apt install gnome-calculator
+sudo apt install --no-install-recommends gnome-calculator
 ```
 
 安装完成后，从 Windows「开始」搜索计算器。这条路径无需安装完整 GNOME 桌面、配置远程桌面密码或运行 Windows 控制台安装器。

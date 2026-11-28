@@ -52,6 +52,17 @@ WSLg 将应用窗口显示在 Windows 桌面上，可以用 **Alt+Tab** 在它�
 
 独立应用与控制台共用同一个 Ubuntu-DS 发行版。在控制台选择「关机」或按默认设置关闭控制台窗口，都会停止该发行版。请先保存独立应用中的工作。
 
+### 首次只安装一个图形应用
+
+先按[准备 Ubuntu-DS](installation.md#准备-ubuntu-ds)注册 WSL 2 发行版并创建普通用户。只使用单个应用时，在 PowerShell 运行 `wsl.exe -d Ubuntu-DS` 进入 Ubuntu。以下命令安装 GNOME 计算器。
+
+```bash
+sudo apt update
+sudo apt install gnome-calculator
+```
+
+安装完成后，从 Windows「开始」搜索计算器。这条路径无需安装完整 GNOME 桌面、配置远程桌面密码或运行 Windows 控制台安装器。
+
 ### 搜不到应用时
 
 1. 在「开始 → 所有应用」中查看 **Ubuntu-DS** 分组。也可以在 Windows PowerShell 中列出带发行版后缀的入口，再按显示的名称搜索。

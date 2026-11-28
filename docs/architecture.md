@@ -4,12 +4,16 @@
 
 ```mermaid
 flowchart TD
-    console["Ubuntu-DS Console"] --> mstsc["Windows 远程桌面"]
-    mstsc -->|"127.0.0.1:3393"| relay["Ubuntu 回环中继"]
-    relay -->|"IPv6 回环 3391"| grd["GNOME Remote Desktop"]
-    grd --> desktop["完整 GNOME 桌面"]
-    startMenu["Windows 开始菜单"] --> wslg["WSLg"]
-    wslg --> app["独立应用窗口"]
+    console(["桌面控制台"]) -->|"mstsc · 3393"| relay["IPv4 回环中继"]
+    relay -->|"IPv6 · 3391"| desktop(["GNOME 桌面"])
+    startMenu(["开始菜单"]) -->|"wslg.exe"| wslg["WSLg"]
+    wslg --> app(["独立应用窗口"])
+    classDef entry fill:#713923,stroke:#ae6e50,color:#ffffff
+    classDef transport fill:#eee7df,stroke:#8a796b,color:#28221e
+    classDef window fill:#294c40,stroke:#5c806d,color:#ffffff
+    class console,startMenu entry
+    class relay,wslg transport
+    class desktop,app window
 ```
 
 从「开始」选择带 `(Ubuntu-DS)` 后缀的应用时，WSL 通过 WSLg 显示该窗口，无需先登录完整桌面。WSLg 自行管理底层 RDP 连接。两个入口中的应用和文件都属于同一发行版，停止发行版会结束其中运行的应用。[单应用启动步骤](usage.md#直接打开一个-ubuntu-应用) · [微软 WSLg 架构](https://github.com/microsoft/wslg#wslgd)

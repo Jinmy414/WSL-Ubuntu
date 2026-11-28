@@ -7,6 +7,8 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
+import tempfile
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
@@ -86,8 +88,17 @@ def check_homepage(readme, exe_url, zip_url):
     page.require_download(zip_url, is_zip_download, "-windows.zip")
 
 
+def parse_checksum(contents, name, source):
+    record = re.fullmatch(rb"([0-9a-f]{64})[ \t]+(\S+)(?:\r?\n)?", contents)
+    if not record or record[2] != name.encode("ascii"):
+        raise ValueError(f"Expected a single SHA-256 and the filename {name} in {source}")
+    return record[1].decode("ascii")
+
+
 def read_pinned_digests(directory, names):
     expected_files = {name + ".sha256" for name in names}
+    if directory.is_symlink() or directory.parent.is_symlink():
+        raise ValueError(f"Expected a regular checksum directory: {directory}")
     if not directory.is_dir() or {path.name for path in directory.iterdir()} != expected_files:
         raise ValueError(f"Expected exactly these Git checksum records in {directory}: {sorted(expected_files)}")
 
@@ -96,11 +107,50 @@ def read_pinned_digests(directory, names):
         path = directory / (name + ".sha256")
         if path.is_symlink() or not path.is_file():
             raise ValueError(f"Expected a regular Git checksum record: {path}")
-        record = re.fullmatch(r"([0-9a-f]{64})[ \t]+(\S+)\n?", path.read_text(encoding="ascii"))
-        if not record or record[2] != name:
-            raise ValueError(f"Expected a single SHA-256 and the filename {name} in {path}")
-        digests[name] = record[1]
+        digests[name] = parse_checksum(path.read_bytes(), name, path)
     return digests
+
+
+def release_digests(remote, tag, names):
+    directory = f"checksums/{tag}"
+    with tempfile.TemporaryDirectory() as scratch:
+        # Fetch only the published ref. Do not use this checkout's tags, credentials or Git config.
+        env = {key: value for key, value in os.environ.items()
+               if not key.startswith("GIT_") and key not in {"GITHUB_TOKEN", "GH_TOKEN", "SSH_ASKPASS"}}
+        env.update(HOME=scratch, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0")
+
+        def git(repository, *args):
+            return subprocess.check_output(["git", "-C", repository, *args], env=env, timeout=60)
+
+        git(scratch, "init", "--bare", "--quiet", "--template=")
+        git(scratch, "fetch", "--quiet", "--depth=1", "--no-tags", "--no-recurse-submodules", remote, f"refs/tags/{tag}")
+
+        def checksum_tree(repository, ref):
+            entry = git(repository, "ls-tree", f"{ref}^{{commit}}", "--", directory)
+            if not entry.startswith(b"040000 tree "):
+                raise ValueError(f"Missing regular Git directory {directory} in {ref}")
+            return entry.split()[2].decode("ascii")
+
+        tree = checksum_tree(scratch, "FETCH_HEAD")
+        if tree != checksum_tree(".", "HEAD"):
+            raise ValueError(f"The committed {directory} tree differs from release tag {tag}")
+
+        tagged = {}
+        remaining = {(name + ".sha256").encode("ascii"): name for name in names}
+        for entry in git(scratch, "ls-tree", "-z", tree).split(b"\0")[:-1]:
+            header, filename = entry.split(b"\t", 1)
+            mode, kind, oid = header.split()
+            name = remaining.pop(filename, None)
+            if name is None or mode not in {b"100644", b"100755"} or kind != b"blob":
+                raise ValueError(f"Unexpected checksum entry in release tag {tag}: {filename!r}")
+            contents = git(scratch, "cat-file", "blob", oid.decode("ascii"))
+            tagged[name] = parse_checksum(contents, name, f"{tag}:{directory}/{name}.sha256")
+        if remaining:
+            raise ValueError(f"Missing checksum records in release tag {tag}: {sorted(remaining.values())}")
+    if tagged != read_pinned_digests(Path(directory), names):
+        raise ValueError(f"The checked-out checksum records differ from release tag {tag}")
+    print(f"Verified {tag} checksum tree {tree} against HEAD and the checkout")
+    return tagged
 
 
 def verify_file(assets, base_url, name, expected_digest):
@@ -167,7 +217,7 @@ def main(*, homepage_only=False):
     check_homepage(Path("README.md").read_text(encoding="utf-8"), base_url + exe, base_url + archive)
     if homepage_only:
         return
-    pinned = read_pinned_digests(Path("checksums") / tag, (exe, archive))
+    pinned = release_digests(f"https://github.com/{repo}.git", tag, (exe, archive))
     assets = {asset["name"]: asset for asset in release["assets"]}
     if len(assets) != len(release["assets"]):
         raise ValueError(f"Duplicate asset name in release {tag}")

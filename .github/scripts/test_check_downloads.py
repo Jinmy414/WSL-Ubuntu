@@ -1,9 +1,12 @@
 """Offline regression tests for the homepage and public release checksums."""
 
+from contextlib import chdir
 import hashlib
 import importlib.util
 from io import BytesIO
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -132,19 +135,164 @@ class PinnedDigestsTests(unittest.TestCase):
                     self.parse()
 
 
+def asset_metadata(files):
+    return {
+        name: {
+            "name": name, "state": "uploaded", "size": len(data),
+            "browser_download_url": BASE_URL + name, "digest": "sha256:" + digest(data),
+        }
+        for name, data in files.items()
+    }
+
+
+class ReleaseTagTests(unittest.TestCase):
+    tag = "v9.8.7"
+    names = (EXE, ZIP)
+
+    def git(self, directory, *args, data=None):
+        result = subprocess.run(
+            ["git", "-C", str(directory), "-c", "user.name=Release test", "-c", "user.email=test@example.invalid",
+             "-c", "commit.gpgsign=false", "-c", "tag.gpgSign=false", "-c", "core.autocrlf=false", *args],
+            input=data, capture_output=True,
+        )
+        if result.returncode:
+            self.fail(f"Git fixture command {args[0]} failed: {result.stderr.decode('utf-8', errors='replace')}")
+        return result.stdout.decode("utf-8").strip()
+
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.checkout = Path(temp.name) / "checkout"
+        self.remote = Path(temp.name) / "public"
+        self.records = Path("checksums") / self.tag
+        (self.checkout / self.records).mkdir(parents=True)
+        self.files = {EXE: b"installer", ZIP: b"archive"}
+        self.write_checkout_pins(self.files)
+        readme = f"[下载 Windows 安装器]({BASE_URL + EXE}) · [下载 ZIP]({BASE_URL + ZIP})"
+        (self.checkout / "README.md").write_text(readme, encoding="utf-8")
+        self.git(self.checkout, "init", "-q", "-b", "main")
+        self.git(self.checkout, "add", ".")
+        self.git(self.checkout, "commit", "-qm", "Original release records")
+        self.git(self.checkout, "clone", "-q", "--no-local", str(self.checkout), str(self.remote))
+
+    def verify_tag(self):
+        with chdir(self.checkout):
+            return checker.release_digests(str(self.remote), self.tag, self.names)
+
+    def write_checkout_pins(self, payloads):
+        for name, data in payloads.items():
+            path = self.checkout / self.records / (name + ".sha256")
+            path.write_bytes(f"{digest(data)}  {name}\n".encode("ascii"))
+
+    def publish_invalid_records(self):
+        self.git(self.remote, "commit", "-qm", "Tag fixture")
+        self.git(self.remote, "tag", "-f", self.tag)
+        # Match the Git trees but keep the working files valid, so only the tag itself can fail.
+        self.git(self.checkout, "fetch", "--no-tags", str(self.remote), "refs/heads/main")
+        self.git(self.checkout, "-c", "core.symlinks=false", "switch", "--discard-changes", "--detach", "FETCH_HEAD")
+        directory = self.checkout / self.records
+        if directory.is_file():  # core.symlinks=false materializes a tagged directory symlink as text.
+            directory.unlink()
+        directory.mkdir(exist_ok=True)
+        self.write_checkout_pins(self.files)
+
+    def test_lightweight_and_annotated_tags(self):
+        expected = {name: digest(data) for name, data in self.files.items()}
+        for options in ((), ("-a", "-m", "Annotated release")):
+            with self.subTest(options=options):
+                self.git(self.remote, "tag", "-f", *options, self.tag)
+                self.assertEqual(self.verify_tag(), expected)
+
+    def test_local_tag_cannot_stand_in_for_missing_public_tag(self):
+        self.git(self.checkout, "tag", self.tag)
+        with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+            self.verify_tag()
+
+    def test_tag_requires_both_records(self):
+        self.git(self.remote, "rm", str(self.records / (ZIP + ".sha256")))
+        self.publish_invalid_records()
+        with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+            self.verify_tag()
+
+    def test_malformed_or_misnamed_tag_records(self):
+        path = self.records / (EXE + ".sha256")
+        for record in (f"not-a-digest  {EXE}", f"{digest(self.files[EXE])}  {ZIP}"):
+            with self.subTest(record=record):
+                (self.remote / path).write_text(record + "\n", encoding="ascii")
+                self.git(self.remote, "add", str(path))
+                self.publish_invalid_records()
+                with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+                    self.verify_tag()
+
+    def stage_symlink(self, path, target):
+        # Set the Git entry mode directly so this works without Windows symlink privileges.
+        blob = self.git(self.remote, "hash-object", "-w", "--stdin", data=target.encode("ascii"))
+        self.git(self.remote, "update-index", "--add", "--cacheinfo", f"120000,{blob},{path.as_posix()}")
+
+    def test_tag_record_must_be_a_regular_blob(self):
+        # The blob itself parses as a valid checksum; its tree mode still makes it a link.
+        path = self.records / (ZIP + ".sha256")
+        self.stage_symlink(path, f"{digest(self.files[ZIP])}  {ZIP}")
+        self.publish_invalid_records()
+        with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+            self.verify_tag()
+
+    def test_version_directory_must_be_a_tree(self):
+        self.git(self.remote, "mv", str(self.records), "alternate")
+        self.stage_symlink(self.records, "../alternate")
+        self.publish_invalid_records()
+        with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+            self.verify_tag()
+
+    def test_uncommitted_checkout_pin_differs_from_tag(self):
+        self.git(self.remote, "tag", self.tag)
+        path = self.checkout / self.records / (EXE + ".sha256")
+        path.write_bytes(f"{digest(b'uncommitted installer')}  {EXE}\n".encode("ascii"))
+        with self.assertRaises(ValueError):
+            self.verify_tag()
+
+    def test_main_and_release_assets_cannot_replace_the_tag(self):
+        self.git(self.remote, "tag", self.tag)
+        # Redirect only the remote location; main still fetches the tag and verifies the release.
+        release_digests = checker.release_digests
+
+        def local_tag(remote, tag, names):
+            self.assertEqual(remote.removesuffix(".git"), "https://github.com/Jinmy414/WSL-Ubuntu")
+            self.assertEqual(tag, self.tag)
+            self.assertCountEqual(names, self.names)
+            return release_digests(str(self.remote), tag, names)
+
+        def verify_main(payloads):
+            files = dict(payloads)
+            for name, data in payloads.items():
+                files[name + ".sha256"] = f"{digest(data)}  {name}\n".encode("ascii")
+            release = {"tag_name": self.tag, "draft": False, "prerelease": False,
+                       "assets": list(asset_metadata(files).values())}
+            downloads = {BASE_URL + name: data for name, data in files.items()}
+            env = {**os.environ, "GITHUB_REPOSITORY": "Jinmy414/WSL-Ubuntu"}
+            with chdir(self.checkout), patch.object(checker.os, "environ", env), \
+                    patch.object(checker, "latest_release", return_value=release), \
+                    patch.object(checker, "release_digests", side_effect=local_tag), \
+                    patch.object(checker, "urlopen", side_effect=lambda url, **_: BytesIO(downloads[url])):
+                checker.main()
+
+        verify_main(self.files)
+        changed = {EXE: b"replacement installer", ZIP: b"replacement archive"}
+        self.write_checkout_pins(changed)
+        self.git(self.checkout, "commit", "-qam", "Change main but leave public tag intact")
+        with self.assertRaises(ValueError):
+            self.verify_tag()
+        with self.assertRaises(ValueError):
+            verify_main(changed)
+
+
 class DownloadVerificationTests(unittest.TestCase):
     def verify(self, name, payload, pin, *, sidecar=None, metadata_overrides=None):
         checksum_name = name + ".sha256"
         if sidecar is None:
             sidecar = f"{digest(payload)}  {name}\n".encode("ascii")
         files = {name: payload, checksum_name: sidecar}
-        assets = {
-            filename: {
-                "name": filename, "state": "uploaded", "size": len(data),
-                "browser_download_url": BASE_URL + filename, "digest": "sha256:" + digest(data),
-            }
-            for filename, data in files.items()
-        }
+        assets = asset_metadata(files)
         for filename, value in (metadata_overrides or {}).items():
             assets[filename]["digest"] = "sha256:" + value
 

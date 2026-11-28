@@ -2,19 +2,7 @@
 
 同一个 `Ubuntu-DS` 发行版可以提供完整桌面，也可以把单个应用显示在 Windows 上。两个入口使用不同的图形会话。
 
-```mermaid
-flowchart TD
-    console(["桌面控制台"]) -->|"mstsc · 3393"| relay["IPv4 回环中继"]
-    relay -->|"IPv6 · 3391"| desktop(["GNOME 桌面"])
-    startMenu(["开始菜单"]) -->|"wslg.exe"| wslg["WSLg"]
-    wslg --> app(["独立应用窗口"])
-    classDef entry fill:#713923,stroke:#ae6e50,color:#ffffff
-    classDef transport fill:#eee7df,stroke:#8a796b,color:#28221e
-    classDef window fill:#294c40,stroke:#5c806d,color:#ffffff
-    class console,startMenu entry
-    class relay,wslg transport
-    class desktop,app window
-```
+<img src="desktop-paths.svg" width="480" alt="控制台经 mstsc 和 IPv4 回环中继连接 GNOME 桌面；开始菜单通过 WSLg 打开独立应用窗口。">
 
 从「开始」选择带 `(Ubuntu-DS)` 后缀的应用时，WSL 通过 WSLg 显示该窗口，无需先登录完整桌面。WSLg 自行管理底层 RDP 连接。两个入口中的应用和文件都属于同一发行版，停止发行版会结束其中运行的应用。[单应用启动步骤](usage.md#直接打开一个-ubuntu-应用) · [微软 WSLg 架构](https://github.com/microsoft/wslg#wslgd)
 

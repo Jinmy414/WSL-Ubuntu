@@ -63,6 +63,14 @@ sudo apt install --no-install-recommends gnome-calculator
 
 安装完成后，从 Windows「开始」搜索计算器。这条路径无需安装完整 GNOME 桌面、配置远程桌面密码或运行 Windows 控制台安装器。
 
+<details><summary>查看单独运行的 Ubuntu 计算器</summary>
+
+<img src="wslg-calculator.png" width="245" alt="从 Windows 开始菜单打开的 GNOME 计算器，窗口内显示基本模式和数字键盘。">
+
+实拍来自新建的 Ubuntu 26.04 WSL 2 测试发行版。关闭这个窗口即可退出计算器。
+
+</details>
+
 ### 搜不到应用时
 
 1. 在「开始 → 所有应用」中查看 **Ubuntu-DS** 分组。也可以在 Windows PowerShell 中列出带发行版后缀的入口，再按显示的名称搜索。

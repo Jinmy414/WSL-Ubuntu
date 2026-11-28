@@ -68,9 +68,9 @@ sudo apt install --no-install-recommends gnome-calculator
 
 <details><summary>查看单独运行的 Ubuntu 计算器</summary>
 
-<img src="wslg-calculator.png" width="245" alt="从 Windows 开始菜单打开的 GNOME 计算器，窗口内显示基本模式和数字键盘。">
+<img src="wslg-calculator.png" width="245" alt="从 Windows 开始菜单唤醒 Ubuntu 后，GNOME 计算器的历史记录显示 8 × 9 = 72。">
 
-实拍来自新建的 Ubuntu 26.04 WSL 2 测试发行版。关闭这个窗口即可退出计算器。
+实拍来自 Ubuntu 26.04.1。该 WSL 2 测试发行版原本处于 `Stopped` 状态，点击 Windows「开始」菜单中原有的快捷方式即可唤醒它，并在独立窗口算出 8 × 9 = 72。
 
 </details>
 

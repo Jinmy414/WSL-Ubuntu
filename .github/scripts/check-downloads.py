@@ -37,7 +37,24 @@ def check_homepage(readme, exe_url, zip_url):
         raise ValueError(f"The homepage ZIP link must point to {zip_url}")
 
 
-def verify_file(assets, base_url, name):
+def read_pinned_digests(directory, names):
+    expected_files = {name + ".sha256" for name in names}
+    if not directory.is_dir() or {path.name for path in directory.iterdir()} != expected_files:
+        raise ValueError(f"Expected exactly these Git checksum records in {directory}: {sorted(expected_files)}")
+
+    digests = {}
+    for name in names:
+        path = directory / (name + ".sha256")
+        if path.is_symlink() or not path.is_file():
+            raise ValueError(f"Expected a regular Git checksum record: {path}")
+        record = re.fullmatch(r"([0-9a-f]{64})[ \t]+(\S+)\n?", path.read_text(encoding="ascii"))
+        if not record or record[2] != name:
+            raise ValueError(f"Expected a single SHA-256 and the filename {name} in {path}")
+        digests[name] = record[1]
+    return digests
+
+
+def verify_file(assets, base_url, name, expected_digest):
     binary = assets[name]
     checksum = assets[name + ".sha256"]
     for asset in (binary, checksum):
@@ -57,11 +74,14 @@ def verify_file(assets, base_url, name):
         while block := response.read(1024 * 1024):
             digest.update(block)
             size += len(block)
-    if not size or size != binary["size"] or binary["digest"] != "sha256:" + digest.hexdigest():
+    actual_digest = digest.hexdigest()
+    if not size or size != binary["size"] or binary["digest"] != "sha256:" + actual_digest:
         raise ValueError(f"Downloaded file differs from the GitHub asset: {name}")
-    if checksum_bytes.decode("ascii").split() != [digest.hexdigest(), name]:
+    if checksum_bytes.decode("ascii").split() != [actual_digest, name]:
         raise ValueError(f"Published checksum differs from the downloaded file: {name}")
-    print(f"{name}: {size} bytes, SHA-256 {digest.hexdigest()}")
+    if actual_digest != expected_digest:
+        raise ValueError(f"Downloaded file differs from the SHA-256 pinned in Git: {name}")
+    print(f"{name}: {size} bytes, SHA-256 {actual_digest} matches Git")
 
 
 def main():
@@ -81,9 +101,12 @@ def main():
     exe = f"WSL-Ubuntu-{tag[1:]}-Setup.exe"
     archive = f"WSL-Ubuntu-{tag[1:]}-windows.zip"
     check_homepage(Path("README.md").read_text(encoding="utf-8"), base_url + exe, base_url + archive)
+    pinned = read_pinned_digests(Path("checksums") / tag, (exe, archive))
     assets = {asset["name"]: asset for asset in release["assets"]}
-    for name in (exe, archive):
-        verify_file(assets, base_url, name)
+    if len(assets) != len(release["assets"]):
+        raise ValueError(f"Duplicate asset name in release {tag}")
+    for name, expected_digest in pinned.items():
+        verify_file(assets, base_url, name, expected_digest)
 
 
 if __name__ == "__main__":

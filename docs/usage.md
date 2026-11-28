@@ -16,33 +16,45 @@
 
 ## 备份发行版
 
-选择「虚拟机 → 备份」并确认后，控制台会打开备份窗口，停止 Ubuntu-DS 并导出虚拟磁盘。保持窗口打开，直到控制台显示「备份完成」。此时可在控制台安装目录的 `backups` 文件夹找到带时间戳的 `Ubuntu-DS-*.vhdx`。只有 WSL 成功结束导出且文件非空时，才会生成这个最终文件名。
+先保存 GNOME 桌面和独立 WSLg 窗口中的工作。在控制台选择「虚拟机 → 备份」，再选一种格式。确认后，两种备份都会先停止 Ubuntu-DS，再开始导出。
 
-如果 WSL 仍在释放磁盘，备份窗口会提示等待并自动重试，最多五次。要中途停止，请在**备份窗口**按 Ctrl+C，等待控制台退出「备份中」状态。若控制台提示磁盘持续占用，请关闭仍在使用 Ubuntu-DS 的程序，稍后再备份。
+| 菜单选项 | 保存的内容 | 从安装目录用 PowerShell 启动 |
+| --- | --- | --- |
+| VHDX 虚拟磁盘… | 整块 Ubuntu 虚拟磁盘，适合保留磁盘副本 | `.\bin\ds-backup.cmd` |
+| TAR 文件系统… | Ubuntu 文件系统中的文件，包括已安装的软件、配置和用户主目录 | `.\bin\ds-backup.cmd TAR` 或 `.\bin\ds-backup.ps1 -Format TAR` |
+
+在 Ubuntu 中通过 `/mnt/c`、`/mnt/d` 等挂载路径访问的 Windows 文件保存在宿主机上，两种格式都需要另行备份这些文件。
+
+等控制台显示「备份完成」或脚本输出 `Export complete` 后，到本版控制台安装目录的 `backups` 文件夹取带时间戳的 `.vhdx` 或 `.tar` 文件。只有导出成功且文件非空时，脚本才会生成最终文件名。中途要停止，可在备份窗口按 Ctrl+C。
+
+仅 VHDX 导出遇到磁盘共享冲突时会自动重试，最多五次。若持续报告 `ERROR_SHARING_VIOLATION`，请关闭仍在使用 Ubuntu-DS 的程序后重试。要改用 TAR，需重新从菜单或命令行明确选择该格式。
 
 ## 验证备份能否恢复
 
-在已有 VHDX 备份的情况下，可以从 PowerShell 把它恢复到一个独立的 WSL 2 发行版。先运行 `wsl --list --verbose`，为副本选一个尚未使用的名称，并准备一个空目录。把下面的文件名和路径换成自己的。
+在 Windows PowerShell 运行 `wsl.exe --list --verbose`。为副本选择**未使用的发行版名称**，准备**有足够空间的空目录**。按备份格式选择下面一条命令，把安装目录和备份文件路径换成自己的。使用独立名称可保留原来的 Ubuntu-DS，控制台仍指向原工作站。[微软 WSL 导入与导出说明](https://learn.microsoft.com/zh-cn/windows/wsl/basic-commands)
+
+**从 VHDX 导入磁盘副本**
 
 ```powershell
-wsl.exe --import Ubuntu-DS-RestoreCheck D:\WSL\RestoreCheck "D:\Backups\Ubuntu-DS-备份时间.vhdx" --vhd
-wsl.exe -d Ubuntu-DS-RestoreCheck -- ls /home
+wsl.exe --import Ubuntu-DS-VhdCheck D:\WSL\VhdCheck "D:\Backups\Ubuntu-DS-备份时间.vhdx" --vhd
 ```
 
-在副本中打开自己的文件，核对关键文件的内容。控制台仍连接原来的 `Ubuntu-DS`。使用 `--import` 时，副本的磁盘与原始备份可以分别保留。[微软 WSL 导入与导出命令](https://learn.microsoft.com/zh-cn/windows/wsl/basic-commands)
-
-如果导出 VHDX 时报 `ERROR_SHARING_VIOLATION`，先保存工作，关闭使用 Ubuntu-DS 的程序，再重试。`wsl --list --verbose` 显示 `Stopped` 后，Windows 仍可能占用虚拟磁盘。若重试后仍报错，可在空间充足的目录下使用 TAR 导出文件系统，为每份备份选一个新文件名。
+**从 TAR 导入文件系统，建立新的 WSL 2 虚拟磁盘**
 
 ```powershell
-wsl.exe --export Ubuntu-DS "D:\Backups\Ubuntu-DS-文件备份.tar"
+wsl.exe --import Ubuntu-DS-TarCheck D:\WSL\TarCheck "D:\Backups\Ubuntu-DS-备份时间.tar" --version 2
 ```
 
-等导出命令成功退出后，选择未使用的发行版名称和空目录，导入 TAR 并在副本中核对自己的文件。
+如果两套系统启动后，其桌面服务会在同一网络地址监听相同端口（例如 RDP 中继的 3393），同时运行可能争用端口。此时先保存工作并关闭原工作站，再启动副本核对文件；核对完毕并停止副本后，再打开原工作站。
+
+以 TAR 副本为例，下面的命令查看登录用户和现有主目录。检查 VHDX 副本时，把发行版名称换成上面导入 VHDX 时使用的名称。
 
 ```powershell
-wsl.exe --import Ubuntu-DS-TarCheck D:\WSL\TarCheck "D:\Backups\Ubuntu-DS-文件备份.tar" --version 2
-wsl.exe -d Ubuntu-DS-TarCheck -- ls /home
+wsl.exe -d Ubuntu-DS-TarCheck -- whoami
+wsl.exe -d Ubuntu-DS-TarCheck -- ls -l /home
 ```
+
+若默认进入 root，可在 PowerShell 运行 `wsl.exe -d Ubuntu-DS-TarCheck -u 原Linux用户名`，将最后一项换成备份中已有的普通账号。进入副本后用 `id` 核对身份、用 `cd ~` 进入主目录，打开一份熟悉的文档核对内容和访问权限。结束时保存工作、输入 `exit`，再在 PowerShell 运行 `wsl.exe --terminate Ubuntu-DS-TarCheck` 停止这个副本。
 
 ## 直接打开一个 Ubuntu 应用
 

@@ -17,8 +17,16 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
-      - name: Test release checksum verification offline
+      - &install-markdown
+        name: Install the Markdown parser
+        run: |
+          python3 -m venv "$RUNNER_TEMP/markdown"
+          "$RUNNER_TEMP/markdown/bin/pip" install --only-binary=:all: --require-hashes -r .github/scripts/requirements.txt
+          echo "$RUNNER_TEMP/markdown/bin" >> "$GITHUB_PATH"
+      - name: Test homepage and checksum verification offline
         run: python3 -m unittest discover -s .github/scripts -p 'test_check_downloads.py'
+      - name: Check the actual README download links for the documented release
+        run: python3 .github/scripts/check-downloads.py --homepage-only
       - name: Check linked files, images and section headings
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
@@ -34,6 +42,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           persist-credentials: false
+      - *install-markdown
       - name: Verify homepage downloads against Git and the public release
         env:
           GITHUB_TOKEN: ${{ github.token }}

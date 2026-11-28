@@ -4,7 +4,7 @@
 
 <p>
   <a href="https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.1.3/WSL-Ubuntu-2.1.3-Setup.exe"><img src="docs/download-windows.svg" width="195" align="middle" alt="下载 Windows 安装器"></a>
-  &nbsp; <strong><a href="docs/installation.md#使用安装向导">安装指南</a></strong>
+  &nbsp; <strong><a href="docs/installation.md#使用安装向导">安装与校验</a></strong>
 </p>
 
 [![Ubuntu-DS 控制台内的 GNOME 桌面，底部显示 CPU、内存和运行时间。点击查看原图。](docs/ubuntu-ds-console-preview.webp)](docs/ubuntu-ds-console.png)

@@ -4,7 +4,20 @@
 
 ## 使用安装向导
 
-1. 从 [v2.1.3 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.3) 下载并运行 **WSL-Ubuntu-2.1.3-Setup.exe**。
+**运行前核对安装器。** 在 GitHub 打开 `Jinmy414/WSL-Ubuntu` 的 [v2.1.3 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.3)，将 [Windows 安装器](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.1.3/WSL-Ubuntu-2.1.3-Setup.exe) 和[同名的 .sha256 校验文件](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.1.3/WSL-Ubuntu-2.1.3-Setup.exe.sha256) 保存到同一文件夹。在该文件夹中打开普通 PowerShell，运行以下命令。
+
+```powershell
+$file = '.\WSL-Ubuntu-2.1.3-Setup.exe'
+$expected = ((Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop) -split '\s+')[0]
+(Get-FileHash -LiteralPath $file -Algorithm SHA256 -ErrorAction Stop).Hash -eq $expected
+(Get-AuthenticodeSignature -LiteralPath $file).Status
+```
+
+第一项返回 `True` 表示安装器的 SHA-256 与发布页提供的摘要一致。`False` 表示两者不一致，请暂停安装，从同一发布页重新下载两个文件再核对。如果命令报错，请先检查文件名和所在目录。
+
+第二项检查 Windows 代码签名。v2.1.3 返回 `NotSigned`，表示安装器未签名。即使摘要匹配，Windows 也无法通过签名核实发布者身份。
+
+1. 完成核对后，如决定继续安装，双击 **WSL-Ubuntu-2.1.3-Setup.exe**。
 2. 在「安装位置」选择 Windows 控制台目录。新建 Ubuntu-DS 时，为虚拟磁盘选择空目录。两处都使用本地盘符路径，各自独立，例如 `D:\UbuntuDS\App` 和 `D:\UbuntuDS\Data`。若向导显示已有 Ubuntu-DS 的磁盘位置，它将复用该发行版。
 3. 在「附加功能」勾选需要的应用，也可以全部取消。CC Switch、Clash Verge Rev、ChatGPT 桌面端和 OpenAI Codex CLI 安装在 Ubuntu 中。可勾选「陶橙桌面外观」应用壁纸、Dock 和系统动效。Codex CLI 首次使用时需要登录。
 4. 开始安装。向导显示「需要处理」时，点击当前步骤提供的按钮，例如「启用 WSL」或「安装 GNOME 桌面」。按提示创建普通 Linux 用户并设置密码，出现 Linux 命令提示符后输入 `exit` 返回向导。稍后遇到 `sudo` 提示时使用这个密码，输入时终端不会显示字符。

@@ -9,8 +9,8 @@
 [下载 Windows 安装器](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.1/WSL-Ubuntu-2.2.1-Setup.exe) · [安装与校验指南](docs/installation.md#使用安装向导)
 
 <p align="center">
-  <a href="docs/ubuntu-ds-console.png"><img src="docs/ubuntu-ds-console-preview.webp" width="548" alt="完整桌面实拍：Ubuntu-DS 控制台内的 GNOME 桌面与左侧 Dock。点击查看原尺寸。"></a>
-  <a href="docs/wslg-calculator.png"><img src="docs/wslg-calculator.png" width="185" alt="单应用实拍：Windows 上独立的 Ubuntu 计算器窗口，8 × 9 的结果为 72。点击查看原尺寸。"></a>
+  <a href="docs/ubuntu-ds-console.png"><img src="docs/showcase-desktop.webp" width="552" alt="完整桌面实拍：Ubuntu-DS 控制台内的 GNOME 桌面与左侧 Dock。点击查看原尺寸。"></a>
+  <a href="docs/wslg-calculator.png"><img src="docs/showcase-calculator.webp" width="224" alt="单应用实拍：Windows 上独立的 Ubuntu 计算器窗口，8 × 9 的结果为 72。点击查看原尺寸。"></a>
 </p>
 
 ## 安装与使用

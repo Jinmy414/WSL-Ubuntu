@@ -14,6 +14,25 @@
 
 关机后，在 PowerShell 运行 `wsl --list --verbose`，可以确认 Ubuntu-DS 是否显示为 `Stopped`。任务管理器中的 `VmmemWSL` 属于共享虚拟机，其他运行中的 WSL 2 发行版也会使用它。虚拟机进入空闲状态并达到 `vmIdleTimeout` 后，WSL 会关闭它并释放剩余内存。Windows 11 上的默认空闲等待时间为 1 分钟。[微软 WSL 配置说明](https://learn.microsoft.com/zh-cn/windows/wsl/wsl-config#wslconfig)
 
+## 验证备份能否恢复
+
+在已有 VHDX 备份的情况下，可以从 PowerShell 把它恢复到一个独立的 WSL 2 发行版。先运行 `wsl --list --verbose`，为副本选一个尚未使用的名称，并准备一个空目录。把下面的文件名和路径换成自己的。
+
+```powershell
+wsl.exe --import Ubuntu-DS-RestoreCheck D:\WSL\RestoreCheck "D:\Backups\Ubuntu-DS-备份时间.vhdx" --vhd
+wsl.exe -d Ubuntu-DS-RestoreCheck -- ls /home
+```
+
+在副本中打开自己的文件，核对关键文件的内容。控制台仍连接原来的 `Ubuntu-DS`。使用 `--import` 时，副本的磁盘与原始备份可以分别保留。[微软 WSL 导入与导出命令](https://learn.microsoft.com/zh-cn/windows/wsl/basic-commands)
+
+如果导出 VHDX 时报 `ERROR_SHARING_VIOLATION`，请先保存工作、关闭使用 Ubuntu-DS 的程序，并确认 `wsl --list --verbose` 显示它已停止，再重试。仍被占用时，也可以在目标目录空间充足的情况下使用 TAR 备份。为输出文件选一个新名字。
+
+```powershell
+wsl.exe --export Ubuntu-DS "D:\Backups\Ubuntu-DS-文件备份.tar"
+```
+
+等命令成功退出后，按上面的步骤验证。导入 TAR 时把 VHDX 路径换成 TAR 路径，把 `--vhd` 换成 `--version 2`。
+
 ## 直接打开一个 Ubuntu 应用
 
 想在 Windows 桌面上单独使用 Linux 图形应用时，可以通过 WSLg 打开它，无需先连接控制台或输入远程桌面密码。例如，在已装有 GNOME 文本编辑器的 Ubuntu-DS 上，从 PowerShell 运行以下命令。

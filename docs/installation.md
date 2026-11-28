@@ -4,11 +4,11 @@
 
 ## 使用安装向导
 
-1. 从 [v2.1.0 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.0) 下载并运行 **WSL-Ubuntu-2.1.0-Setup.exe**。
+1. 从 [v2.1.1 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.1) 下载并运行 **WSL-Ubuntu-2.1.1-Setup.exe**。
 2. 在「安装位置」选择 Windows 控制台目录。新建 Ubuntu-DS 时，为虚拟磁盘选择空目录。两处都使用本地盘符路径，各自独立，例如 `D:\UbuntuDS\App` 和 `D:\UbuntuDS\Data`。若向导显示已有 Ubuntu-DS 的磁盘位置，它将复用该发行版。
 3. 在「附加功能」勾选需要的应用，也可以全部取消。CC Switch、Clash Verge Rev、ChatGPT 桌面端和 OpenAI Codex CLI 安装在 Ubuntu 中。可勾选「陶橙桌面外观」应用壁纸、Dock 和系统动效。Codex CLI 首次使用时需要登录。
 4. 开始安装。向导显示「需要处理」时，点击当前步骤提供的按钮，例如「启用 WSL」或「安装 GNOME 桌面」。按提示创建普通 Linux 用户并设置密码，出现 Linux 命令提示符后输入 `exit` 返回向导。稍后遇到 `sudo` 提示时使用这个密码，输入时终端不会显示字符。
-5. 配置 GNOME 时，记下单独设置的远程桌面（RDP）用户名和密码。进度停住时，展开「查看详细信息」。处理完提示后可点「重新检查」。若提示重启 Windows，重启并登录后再次打开安装器。安装完成后转到[首次连接](#首次连接)。
+5. 配置 GNOME 时，记下单独设置的远程桌面（RDP）用户名和密码。环境检查超时时，展开「查看详细信息」确认当前步骤，再点「重新检查」。需要取消正在进行的环境检查时，关闭安装向导。若提示重启 Windows，重启并登录后再次打开安装器。安装完成后转到[首次连接](#首次连接)。
 
 <details><summary>查看安装向导实拍</summary>
 
@@ -18,10 +18,10 @@
 
 ## 使用 ZIP 手动安装
 
-从 [v2.1.0 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.0) 下载 **WSL-Ubuntu-2.1.0-windows.zip** 和对应的 `.sha256` 文件。在下载目录打开 PowerShell，运行以下命令，将结果与校验文件第一列核对。
+从 [v2.1.1 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.1) 下载 **WSL-Ubuntu-2.1.1-windows.zip** 和对应的 `.sha256` 文件。在下载目录打开 PowerShell，运行以下命令，将结果与校验文件第一列核对。
 
 ```powershell
-Get-FileHash .\WSL-Ubuntu-2.1.0-windows.zip -Algorithm SHA256
+Get-FileHash .\WSL-Ubuntu-2.1.1-windows.zip -Algorithm SHA256
 ```
 
 将 ZIP 解压到 Windows 本地磁盘的固定目录。接下来的命令都从包含 `bin` 和 `setup` 的解压目录运行。
@@ -103,9 +103,9 @@ bash setup/install-components.sh clay
 
 ## 升级与回退
 
-先读目标版本的 [更新记录](../CHANGELOG.md)，确认修复的问题、配置变化和升级步骤。
+从 v2.1.0 升到 v2.1.1 时，先保存工作并关闭旧控制台。运行新版安装器，选择新的控制台目录并复用已有的 `Ubuntu-DS`。也可以按下面的 ZIP 方式只更新 Windows 端。两个版本的差异见[更新记录](../CHANGELOG.md)。
 
-- 更新 Windows 控制台时，把新版解压到独立目录，保留旧版目录和下载包。通过新版预检后，再让桌面快捷方式指向新版。回退时可直接打开旧目录中的控制台，或把快捷方式指回旧版。
+- 更新 Windows 控制台时，把新版解压到独立目录，保留旧版目录和下载包。在新目录打开 PowerShell，运行[安装前检查](#安装前检查)中的 Windows 命令。通过后，从同一目录运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup\install-windows.ps1`，即可更新桌面快捷方式。回退时可直接打开旧目录中的控制台，或把快捷方式指回旧版。
 - 更新 Ubuntu 里的 GNOME、RDP 或代理服务前，先保存工作并用现有控制台导出 `Ubuntu-DS` 的 VHDX 备份。Windows 控制台与 Ubuntu 服务分别安装。若升级同时改动了 Ubuntu，回退时也需要恢复对应的 Ubuntu 备份。
 
 [控制台日常操作](usage.md) · [返回项目首页](../README.md)

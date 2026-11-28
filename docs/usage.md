@@ -9,10 +9,16 @@
 | 在独立的远程桌面窗口中连接 | `bin\ds-desktop.cmd` |
 | 查看连接卡在哪一步 | 「帮助 → 运行连接诊断」，或运行 `bin\ds-doctor.cmd` |
 | 检查 GPU、CUDA 和 PyTorch | 「帮助 → GPU / CUDA 环境检查」，可指定项目使用的 Ubuntu Python 路径 |
-| 备份发行版 | 保存工作后，选择「虚拟机 → 备份」。备份会停止 Ubuntu-DS，导出文件位于控制台安装目录的 `backups` 文件夹 |
+| 备份发行版 | 保存工作后，选择「虚拟机 → 备份」。[查看备份进度与保存位置](#备份发行版) |
 | 关闭 Ubuntu | 保存工作后，选择「虚拟机 → 关机」。默认情况下，关闭控制台窗口也会停止 Ubuntu-DS |
 
 关机后，在 PowerShell 运行 `wsl --list --verbose`，可以确认 Ubuntu-DS 是否显示为 `Stopped`。任务管理器中的 `VmmemWSL` 属于共享虚拟机，其他运行中的 WSL 2 发行版也会使用它。虚拟机进入空闲状态并达到 `vmIdleTimeout` 后，WSL 会关闭它并释放剩余内存。Windows 11 上的默认空闲等待时间为 1 分钟。[微软 WSL 配置说明](https://learn.microsoft.com/zh-cn/windows/wsl/wsl-config#wslconfig)
+
+## 备份发行版
+
+选择「虚拟机 → 备份」并确认后，控制台会打开备份窗口，停止 Ubuntu-DS 并导出虚拟磁盘。保持窗口打开，直到控制台显示「备份完成」。此时可在控制台安装目录的 `backups` 文件夹找到带时间戳的 `Ubuntu-DS-*.vhdx`。只有 WSL 成功结束导出且文件非空时，才会生成这个最终文件名。
+
+如果 WSL 仍在释放磁盘，备份窗口会提示等待并自动重试，最多五次。要中途停止，请在**备份窗口**按 Ctrl+C，等待控制台退出「备份中」状态。若控制台提示磁盘持续占用，请关闭仍在使用 Ubuntu-DS 的程序，稍后再备份。
 
 ## 验证备份能否恢复
 

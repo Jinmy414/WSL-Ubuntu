@@ -47,7 +47,7 @@ Get-FileHash .\WSL-Ubuntu-2.2.0-windows.zip -Algorithm SHA256
 
 ```powershell
 wsl.exe --update
-wsl.exe --install Ubuntu-26.04 --name Ubuntu-DS
+wsl.exe --install Ubuntu-26.04 --name Ubuntu-DS --version 2
 wsl.exe --list --verbose
 ```
 

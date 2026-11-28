@@ -28,7 +28,9 @@ Get-FileHash .\WSL-Ubuntu-2.1.0-windows.zip -Algorithm SHA256
 
 ### 准备 Ubuntu-DS
 
-先运行 `wsl.exe --list --verbose`。如果已有专用的 Ubuntu 26.04 LTS 发行版 `Ubuntu-DS` 且 VERSION 为 2，可直接进入[安装前检查](#安装前检查)。首次创建时运行以下命令。
+全新 Windows 如果尚未启用 WSL，以管理员身份打开 PowerShell，运行 `wsl.exe --install --no-distribution`。按系统提示重启 Windows，用自己的 Windows 账号登录，回到 ZIP 解压目录，用普通 PowerShell 继续。[微软 WSL 安装说明](https://learn.microsoft.com/zh-cn/windows/wsl/install)
+
+运行 `wsl.exe --list --verbose`。如果已有专用的 Ubuntu 26.04 LTS 发行版 `Ubuntu-DS` 且 VERSION 为 2，可直接进入[安装前检查](#安装前检查)。首次创建时运行以下命令。
 
 ```powershell
 wsl.exe --update

@@ -103,7 +103,9 @@ bash setup/install-components.sh clay
 
 ## 升级与回退
 
-从 v2.1.0 升到 v2.1.1 时，先保存工作并关闭旧控制台。运行新版安装器，选择新的控制台目录并复用已有的 `Ubuntu-DS`。也可以按下面的 ZIP 方式只更新 Windows 端。两个版本的差异见[更新记录](../CHANGELOG.md)。
+从 v2.1.0 升到 v2.1.1 时，先保存 Ubuntu 中的工作，再关闭旧控制台。运行新版安装器，选择原来的**安装父目录**。例如旧版位于 `D:\UbuntuDS\App\WSL-Ubuntu-2.1.0-windows`，就选择 `D:\UbuntuDS\App`。向导会创建并列的新版目录，复用已注册的 `Ubuntu-DS`，并将桌面快捷方式指向新版。旧版的 `backups` 仍在原目录，清理旧版前请先保存其中的备份。
+
+如果本机已有工作站，向导却提示「安装 Ubuntu」，先用 `wsl.exe --list --verbose` 核对名称和 WSL 版本。只需要更新 Windows 端时，也可以使用下面的 ZIP 方式。两个版本的差异见[更新记录](../CHANGELOG.md)。
 
 - 更新 Windows 控制台时，把新版解压到独立目录，保留旧版目录和下载包。在新目录打开 PowerShell，运行[安装前检查](#安装前检查)中的 Windows 命令。通过后，从同一目录运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup\install-windows.ps1`，即可更新桌面快捷方式。回退时可直接打开旧目录中的控制台，或把快捷方式指回旧版。
 - 更新 Ubuntu 里的 GNOME、RDP 或代理服务前，先保存工作并用现有控制台导出 `Ubuntu-DS` 的 VHDX 备份。Windows 控制台与 Ubuntu 服务分别安装。若升级同时改动了 Ubuntu，回退时也需要恢复对应的 Ubuntu 备份。

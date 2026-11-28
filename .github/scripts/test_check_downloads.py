@@ -1,4 +1,4 @@
-"""Offline regression tests for the public release checksum checker."""
+"""Offline regression tests for the homepage and public release checksums."""
 
 import hashlib
 import importlib.util
@@ -20,6 +20,71 @@ BASE_URL = "https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v9.8.7/"
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+class HomepageDownloadTests(unittest.TestCase):
+    exe_url = BASE_URL + EXE
+    zip_url = BASE_URL + ZIP
+    installer = f"[下载 Windows 安装器]({exe_url})"
+    archive = f"[下载 Windows ZIP]({zip_url})"
+
+    def check(self, *sections):
+        checker.check_homepage("\n\n".join(sections), self.exe_url, self.zip_url)
+
+    def test_visible_text_links_in_prose_and_table(self):
+        table = f"| 安装方式 | 下载 |\n| --- | --- |\n| 手动安装 | {self.archive} |"
+        self.check(f"**{self.installer}** · [ZIP 安装指南](docs/installation.md)", table)
+
+    def test_missing_or_misdirected_entry(self):
+        cases = {
+            "missing installer": (self.archive,),
+            "missing ZIP": (self.installer,),
+            "installer points to ZIP": (self.installer.replace(self.exe_url, self.zip_url), self.archive),
+            "ZIP points to installer": (self.installer, self.archive.replace(self.zip_url, self.exe_url)),
+        }
+        for case, sections in cases.items():
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                self.check(*sections)
+
+    def test_image_buttons_cannot_replace_the_text_link(self):
+        html_button = f'<a href="{self.exe_url}"><img src="docs/download-windows.svg" alt="下载 Windows 安装器"></a>'
+        cases = (
+            (html_button, self.archive),
+            (f'<a href="{self.exe_url}">下载 Windows 安装器</a>', self.archive),
+            (f'[![下载 Windows 安装器](docs/download-windows.svg)]({self.exe_url})', self.archive),
+            ("!" + self.installer, self.archive),
+            (self.installer, "!" + self.archive),
+            (self.installer, f"<{self.zip_url}>"),
+            (f"<span hidden>{self.installer}</span>", self.archive),
+        )
+        for sections in cases:
+            with self.subTest(sections=sections), self.assertRaises(ValueError):
+                self.check(*sections)
+
+    def test_comment_and_code_examples_are_not_download_links(self):
+        for link, other in ((self.installer, self.archive), (self.archive, self.installer)):
+            for template in ("<!--\n{}\n-->", "`{}`", "```markdown\n{}\n```", "    {}"):
+                with self.subTest(link=link, template=template):
+                    hidden = template.format(link)
+                    with self.assertRaises(ValueError):
+                        self.check(hidden, other)
+                    self.check(hidden, link, other)
+
+    def test_duplicate_target_or_download_label_is_ambiguous(self):
+        extra_links = (
+            self.installer,
+            self.archive,
+            f"[备用下载]({self.exe_url})",
+            f"[备用下载]({self.zip_url})",
+            "[下载 Windows 安装器](https://example.org/other.exe)",
+            "[下载备用 ZIP](https://example.org/other.zip)",
+            f'<a href="{self.exe_url}"><img src="button.png"></a>',
+            self.zip_url,
+            f"[旧安装器]({self.exe_url.replace('9.8.7', '9.8.6')})",
+        )
+        for extra in extra_links:
+            with self.subTest(extra=extra), self.assertRaises(ValueError):
+                self.check(self.installer, self.archive, extra)
 
 
 class PinnedDigestsTests(unittest.TestCase):

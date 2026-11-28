@@ -1,15 +1,16 @@
-# ![WSL-Ubuntu](docs/workstation-cover.webp)
+# WSL-Ubuntu <img src="docs/workstation-mark.png" alt="" width="30" height="30">
 
-在 Windows 11 x64 上，用 WSL 2 运行 Ubuntu。[首次安装并打开一个 Ubuntu 应用](docs/usage.md#首次只安装一个图形应用)，无需下载控制台或登录远程桌面。要使用带 Dock 的完整 GNOME 桌面，请安装 **Ubuntu-DS 控制台**。
+在 Windows 11 x64 上，通过 WSL 2 使用 Ubuntu。
 
-<p>
-  <a href="https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.1/WSL-Ubuntu-2.2.1-Setup.exe"><img src="docs/download-windows.svg" width="195" align="middle" alt="下载 Windows 安装器"></a>
-  &nbsp; <strong><a href="docs/installation.md#使用安装向导">安装与校验</a></strong>
-</p>
+**[直接打开一个 Ubuntu 应用](docs/usage.md#首次只安装一个图形应用)**<br>
+从计算器开始，在 Windows 桌面使用独立的应用窗口。无需安装控制台或输入远程桌面密码。
+
+**安装完整 GNOME 桌面**<br>
+[下载 Windows 安装器](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.1/WSL-Ubuntu-2.2.1-Setup.exe) · [安装与校验指南](docs/installation.md#使用安装向导)
 
 <p align="center">
-  <a href="docs/ubuntu-ds-console.png"><img src="docs/ubuntu-ds-console-preview.webp" width="548" alt="完整桌面实拍：Ubuntu-DS 控制台内的 GNOME 桌面与左侧 Dock。点击查看原尺寸。"></a>
-  <a href="docs/wslg-calculator.png"><img src="docs/wslg-calculator.png" width="185" alt="单应用实拍：Windows 上独立的 Ubuntu 计算器窗口，8 × 9 的结果为 72。点击查看原尺寸。"></a>
+  <a href="docs/ubuntu-ds-console.png"><img src="docs/showcase-desktop.webp" width="552" alt="完整桌面实拍：Ubuntu-DS 控制台内的 GNOME 桌面与左侧 Dock。点击查看原尺寸。"></a>
+  <a href="docs/wslg-calculator.png"><img src="docs/showcase-calculator.webp" width="224" alt="单应用实拍：Windows 上独立的 Ubuntu 计算器窗口，8 × 9 的结果为 72。点击查看原尺寸。"></a>
 </p>
 
 ## 安装与使用

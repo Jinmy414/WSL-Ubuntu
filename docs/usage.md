@@ -5,11 +5,13 @@
 | 操作 | 入口 |
 | --- | --- |
 | 打开 Ubuntu 终端 | 控制台工具栏的「终端」，或运行安装目录中的 `bin\ds.cmd` |
-| 在 Windows 端按当前代理运行 Linux 命令 | `bin\ds.cmd <命令>`。需要 root 权限时使用 `bin\ds-root.cmd <命令>` |
+| 从 Windows 运行 Linux 命令 | `bin\ds.cmd <命令>` 会使用 Ubuntu-DS 当前选择的代理模式。需要 root 权限时使用 `bin\ds-root.cmd <命令>` |
 | 在独立的远程桌面窗口中连接 | `bin\ds-desktop.cmd` |
 | 查看连接卡在哪一步 | 「帮助 → 运行连接诊断」，或运行 `bin\ds-doctor.cmd` |
 | 检查 GPU、CUDA 和 PyTorch | 「帮助 → GPU / CUDA 环境检查」，可指定项目使用的 Ubuntu Python 路径 |
-| 备份发行版 | 保存工作后，选择「虚拟机 → 备份」 |
+| 备份发行版 | 保存工作后，选择「虚拟机 → 备份」。备份会停止 Ubuntu-DS，导出文件位于控制台安装目录的 `backups` 文件夹 |
 | 关闭 Ubuntu | 保存工作后，选择「虚拟机 → 关机」。默认情况下，关闭控制台窗口也会停止 Ubuntu-DS |
+
+关机后，在 PowerShell 运行 `wsl --list --verbose`，可以确认 Ubuntu-DS 是否显示为 `Stopped`。任务管理器中的 `VmmemWSL` 属于共享虚拟机，其他运行中的 WSL 2 发行版也会使用它。虚拟机进入空闲状态并达到 `vmIdleTimeout` 后，WSL 会关闭它并释放剩余内存。Windows 11 上的默认空闲等待时间为 1 分钟。[微软 WSL 配置说明](https://learn.microsoft.com/zh-cn/windows/wsl/wsl-config#wslconfig)
 
 [连接和网络排查](troubleshooting.md) · [返回项目首页](../README.md)

@@ -15,7 +15,7 @@
 | --- | --- |
 | 用 ZIP 手动安装 | [下载 Windows ZIP](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.1.1/WSL-Ubuntu-2.1.1-windows.zip) · [手动安装步骤](docs/installation.md#使用-zip-手动安装) |
 | 打开终端、检查 GPU、备份或关机 | [控制台操作](docs/usage.md) |
-| 在 Windows 桌面单独使用 Linux 应用 | [通过 WSLg 打开应用](docs/usage.md#直接打开一个-ubuntu-应用) |
+| 在 Windows 桌面单独使用 Ubuntu 应用 | [从「开始」菜单启动](docs/usage.md#直接打开一个-ubuntu-应用) |
 | 排查桌面连接和网络问题 | [连接诊断](docs/troubleshooting.md) |
 | 了解 GNOME 会话与 RDP 中继 | [工作原理](docs/architecture.md) |
 | 更新已有工作站 | [升级与回退](docs/installation.md#升级与回退) · [更新记录](CHANGELOG.md) |

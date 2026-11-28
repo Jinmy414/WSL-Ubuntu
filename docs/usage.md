@@ -46,12 +46,26 @@ wsl.exe -d Ubuntu-DS-TarCheck -- ls /home
 
 ## 直接打开一个 Ubuntu 应用
 
-想在 Windows 桌面上单独使用 Linux 图形应用时，可以通过 WSLg 打开它，无需先连接控制台或输入远程桌面密码。例如，在已装有 GNOME 文本编辑器的 Ubuntu-DS 上，从 PowerShell 运行以下命令。
+按 **Windows 键**打开「开始」，搜索已安装的应用名称。例如，搜索 `Calculator`，选择 **Calculator (Ubuntu-DS)**。名称末尾的 `(Ubuntu-DS)` 表示它来自这套工作站。可用入口随 Ubuntu-DS 中安装的应用而变化。
+
+WSLg 将应用窗口显示在 Windows 桌面上，可以用 **Alt+Tab** 在它和 Windows 应用之间切换。单独使用应用无需先打开控制台或输入 RDP 密码。要回到带 Dock 的完整 GNOME 桌面，打开 **Ubuntu-DS Console**，通过 RDP 连接原来的桌面会话。
+
+### 搜不到应用时
+
+1. 在「开始 → 所有应用」中查看 **Ubuntu-DS** 分组。也可以在 Windows PowerShell 中列出带发行版后缀的入口，再按显示的名称搜索。
+
+   ```powershell
+   Get-StartApps | Where-Object { $_.Name -like '* (Ubuntu-DS)' } | Select-Object -ExpandProperty Name
+   ```
+
+2. 如果列表中没有目标应用，先在 Ubuntu-DS 中确认它已经安装。若整个分组都没有，运行 `wsl.exe --list --verbose`，确认有名为 `Ubuntu-DS` 的发行版且 VERSION 为 2。[微软 WSL 图形应用指南](https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/gui-apps)
+
+### 从 PowerShell 打开文本编辑器
+
+如果 Ubuntu-DS 已安装 GNOME 文本编辑器，可以直接运行以下命令。`--standalone` 会启动独立实例，即使 GNOME 桌面里已打开编辑器，也能在 Windows 桌面另开一个窗口。
 
 ```powershell
 wsl.exe -d Ubuntu-DS --exec env GDK_BACKEND=wayland WAYLAND_DISPLAY=/mnt/wslg/runtime-dir/wayland-0 gnome-text-editor --standalone
 ```
-
-编辑器会在自己的窗口打开。`--standalone` 启动独立实例，因此即使原来的 GNOME 桌面里已经开着编辑器，也能在 Windows 侧使用新窗口。需要回到含 Dock 和原有应用窗口的完整桌面时，打开 **Ubuntu-DS Console**。[微软 WSL 图形应用指南](https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/gui-apps)
 
 [连接和网络排查](troubleshooting.md) · [返回项目首页](../README.md)

@@ -14,4 +14,14 @@
 
 关机后，在 PowerShell 运行 `wsl --list --verbose`，可以确认 Ubuntu-DS 是否显示为 `Stopped`。任务管理器中的 `VmmemWSL` 属于共享虚拟机，其他运行中的 WSL 2 发行版也会使用它。虚拟机进入空闲状态并达到 `vmIdleTimeout` 后，WSL 会关闭它并释放剩余内存。Windows 11 上的默认空闲等待时间为 1 分钟。[微软 WSL 配置说明](https://learn.microsoft.com/zh-cn/windows/wsl/wsl-config#wslconfig)
 
+## 直接打开一个 Ubuntu 应用
+
+想在 Windows 桌面上单独使用 Linux 图形应用时，可以通过 WSLg 打开它，无需先连接控制台或输入远程桌面密码。例如，在已装有 GNOME 文本编辑器的 Ubuntu-DS 上，从 PowerShell 运行以下命令。
+
+```powershell
+wsl.exe -d Ubuntu-DS --exec env GDK_BACKEND=wayland WAYLAND_DISPLAY=/mnt/wslg/runtime-dir/wayland-0 gnome-text-editor --standalone
+```
+
+编辑器会在自己的窗口打开。`--standalone` 启动独立实例，因此即使原来的 GNOME 桌面里已经开着编辑器，也能在 Windows 侧使用新窗口。需要回到含 Dock 和原有应用窗口的完整桌面时，打开 **Ubuntu-DS Console**。[微软 WSL 图形应用指南](https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/gui-apps)
+
 [连接和网络排查](troubleshooting.md) · [返回项目首页](../README.md)

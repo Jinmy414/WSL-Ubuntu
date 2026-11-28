@@ -4,7 +4,7 @@
 
 ## 使用安装向导
 
-**运行前核对安装器。** 在 GitHub 打开 `Jinmy414/WSL-Ubuntu` 的 [v2.2.0 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.2.0)，将 [Windows 安装器](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.0/WSL-Ubuntu-2.2.0-Setup.exe) 和[同名的 .sha256 校验文件](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.0/WSL-Ubuntu-2.2.0-Setup.exe.sha256) 保存到同一文件夹。在该文件夹中打开普通 PowerShell，运行以下命令。
+**运行前核对安装器。** 从 [v2.2.0 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.2.0) 下载 [Windows 安装器](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.0/WSL-Ubuntu-2.2.0-Setup.exe)。右键点击[固定提交中的安装器 SHA-256](https://raw.githubusercontent.com/Jinmy414/WSL-Ubuntu/51a98e555a40852fedcc43e566822442d22ed0a1/checksums/v2.2.0/WSL-Ubuntu-2.2.0-Setup.exe.sha256)，选择“链接另存为”，保存到安装器所在目录，文件名为 `WSL-Ubuntu-2.2.0-Setup.exe.sha256`。若浏览器加上了 `.txt`，请移除该后缀。在此目录打开普通 PowerShell，运行以下命令。
 
 ```powershell
 $file = '.\WSL-Ubuntu-2.2.0-Setup.exe'
@@ -13,7 +13,7 @@ $expected = ((Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop) -s
 (Get-AuthenticodeSignature -LiteralPath $file).Status
 ```
 
-第一项返回 `True` 表示安装器的 SHA-256 与发布页提供的摘要一致。`False` 表示两者不一致，请暂停安装，从同一发布页重新下载两个文件再核对。如果命令报错，请先检查文件名和所在目录。
+第一项返回 `True` 表示安装器的 SHA-256 与固定提交中的记录一致。若为 `False`，请暂停安装，通过上面两个官方链接重新下载并核对。如果命令报错，请先检查文件名和所在目录。
 
 第二项显示当前下载文件的 Windows 代码签名状态。若结果为 `NotSigned`，表示该文件未签名，Windows 无法通过代码签名核实发布者身份。
 
@@ -31,13 +31,15 @@ $expected = ((Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop) -s
 
 ## 使用 ZIP 手动安装
 
-从 [v2.2.0 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.2.0) 下载 **WSL-Ubuntu-2.2.0-windows.zip** 和对应的 `.sha256` 文件。在下载目录打开 PowerShell，运行以下命令，将结果与校验文件第一列核对。
+下载 [WSL-Ubuntu-2.2.0-windows.zip](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.0/WSL-Ubuntu-2.2.0-windows.zip)。右键点击[固定提交中的 ZIP SHA-256](https://raw.githubusercontent.com/Jinmy414/WSL-Ubuntu/51a98e555a40852fedcc43e566822442d22ed0a1/checksums/v2.2.0/WSL-Ubuntu-2.2.0-windows.zip.sha256)，选择“链接另存为”，在同一目录保存为 `WSL-Ubuntu-2.2.0-windows.zip.sha256`。若浏览器加上了 `.txt`，请移除该后缀。在此目录打开普通 PowerShell，运行以下命令。
 
 ```powershell
-Get-FileHash .\WSL-Ubuntu-2.2.0-windows.zip -Algorithm SHA256
+$file = '.\WSL-Ubuntu-2.2.0-windows.zip'
+$expected = ((Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop) -split '\s+')[0]
+(Get-FileHash -LiteralPath $file -Algorithm SHA256 -ErrorAction Stop).Hash -eq $expected
 ```
 
-将 ZIP 解压到 Windows 本地磁盘的固定目录。接下来的命令都从包含 `bin` 和 `setup` 的解压目录运行。
+若结果为 `False`，请暂停解压，通过上面两个官方链接重新下载并核对。返回 `True` 后，将 ZIP 解压到 Windows 本地磁盘的固定目录。接下来的命令都从包含 `bin` 和 `setup` 的解压目录运行。
 
 ### 准备 Ubuntu-DS
 

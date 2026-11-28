@@ -1,12 +1,11 @@
-<h1><img src="docs/workstation-mark.png" width="36" height="36" align="center" alt=""> WSL-Ubuntu</h1>
+# ![WSL-Ubuntu](docs/workstation-cover.webp)
 
 在 Windows 11 x64 上，用 WSL 2 运行完整的 Ubuntu GNOME 桌面。
 
-<a href="https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.1.0/WSL-Ubuntu-2.1.0-Setup.exe"><img src="docs/download-windows.svg" width="220" alt="下载 Windows 安装器"></a>
-
-**[首次安装指南 →](docs/installation.md#使用安装向导)**　·　[v2.1.0 发布说明与校验值](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.0)
-
-![Ubuntu-DS 控制台实拍，窗口中是 GNOME 桌面，底部显示 CPU、内存和运行时间](docs/ubuntu-ds-console.png)
+<p>
+  <a href="https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.1.0/WSL-Ubuntu-2.1.0-Setup.exe"><img src="docs/download-windows.svg" width="220" align="middle" alt="下载 Windows 安装器"></a>
+  &nbsp; <strong><a href="docs/installation.md#使用安装向导">首次安装指南 →</a></strong>
+</p>
 
 ## 安装与使用
 
@@ -18,4 +17,8 @@
 | 了解 GNOME 会话与 RDP 中继 | [工作原理](docs/architecture.md) |
 | 更新已有工作站 | [升级与回退](docs/installation.md#升级与回退) · [更新记录](CHANGELOG.md) |
 
-[问题反馈](https://github.com/Jinmy414/WSL-Ubuntu/issues) · [联系维护者](mailto:1792267909@qq.com) · [使用许可](LICENSE) · [v1.0.1 源码版](https://github.com/Jinmy414/WSL-Ubuntu/tree/v1.0.1) · [历史 MIT 许可](LEGACY-MIT.txt)
+## 控制台实拍
+
+[![Ubuntu-DS 控制台内的 GNOME 桌面，底部显示 CPU、内存和运行时间。点击查看原图。](docs/ubuntu-ds-console-preview.webp)](docs/ubuntu-ds-console.png)
+
+[发布说明与 SHA-256](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.0) · [问题反馈](https://github.com/Jinmy414/WSL-Ubuntu/issues) · [联系维护者](mailto:1792267909@qq.com) · [使用许可](LICENSE) · [v1.0.1 源码版](https://github.com/Jinmy414/WSL-Ubuntu/tree/v1.0.1) · [历史 MIT 许可](LEGACY-MIT.txt)

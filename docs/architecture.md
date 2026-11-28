@@ -1,5 +1,19 @@
 # 工作原理
 
+同一个 `Ubuntu-DS` 发行版可以提供完整桌面，也可以把单个应用显示在 Windows 上。两个入口使用不同的图形会话。
+
+```mermaid
+flowchart TD
+    console["Ubuntu-DS Console"] --> mstsc["Windows 远程桌面"]
+    mstsc -->|"127.0.0.1:3393"| relay["Ubuntu 回环中继"]
+    relay -->|"IPv6 回环 3391"| grd["GNOME Remote Desktop"]
+    grd --> desktop["完整 GNOME 桌面"]
+    startMenu["Windows 开始菜单"] --> wslg["WSLg"]
+    wslg --> app["独立应用窗口"]
+```
+
+从「开始」选择带 `(Ubuntu-DS)` 后缀的应用时，WSL 通过 WSLg 显示该窗口，无需先登录完整桌面。WSLg 自行管理底层 RDP 连接。两个入口中的应用和文件都属于同一发行版，停止发行版会结束其中运行的应用。[单应用启动步骤](usage.md#直接打开一个-ubuntu-应用) · [微软 WSLg 架构](https://github.com/microsoft/wslg#wslgd)
+
 ## Windows 桌面连接
 
 `UbuntuDS-Console.exe` 在后台请求 Ubuntu 启动 GNOME 用户服务。Windows 向 `127.0.0.1:3393` 发送 RDP 握手请求，通过后才启动 `mstsc.exe` 并嵌入远程桌面窗口。客户端断开时，控制台可以重新连接同一个 Linux 桌面会话。用户主动关机和关闭控制台会停止 `Ubuntu-DS`。

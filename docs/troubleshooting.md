@@ -22,6 +22,15 @@
 
 控制台显示「桌面连接中断，正在重试…」时，保持窗口打开，等待它重新连接现有会话。若提示「远程桌面连接失败」，点「连接桌面」重试；仍失败时，从「帮助 → 查看连接日志」查看最近一次尝试停在哪一步。日志位于 `%LOCALAPPDATA%\UbuntuDS\connection.log`。
 
+**重连后只看到空桌面。** 如果 `wsl.exe --list --verbose` 仍显示 Ubuntu-DS 为 `Running`，在 Windows PowerShell 查看 GNOME Shell 用户服务的状态和近期日志。下面的日志命令查看最近 30 分钟；掉线更早时，调整时间范围。
+
+```powershell
+wsl.exe -d Ubuntu-DS -- systemctl --user show ds-shell-headless.service -p NRestarts -p ActiveEnterTimestamp
+wsl.exe -d Ubuntu-DS -- journalctl --user -u ds-shell-headless.service --since "30 minutes ago" --no-pager
+```
+
+`NRestarts` 是服务的自动重启计数，单次看到非零值只能说明此前发生过自动重启。将 `ActiveEnterTimestamp`（最近一次进入活动状态的时间）与掉线时间对齐，再查看该时段日志中是否有 Shell 退出并重新启动的记录。如果确认 Shell 重启，原会话的窗口会随之结束，重新连接无法恢复其中未保存的内容。
+
 普通重连会让 Ubuntu-DS 继续运行。默认关闭整个控制台窗口或选择「关机」会停止发行版，也会结束其中的应用。需要关机时先保存 GNOME 桌面及独立 WSLg 窗口里的工作。只想退出全屏时按 Esc。
 
 ## Ubuntu 应用的代理未生效

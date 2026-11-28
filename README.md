@@ -1,17 +1,13 @@
 # ![WSL-Ubuntu](docs/workstation-cover.webp)
 
-在 Windows 11 x64 上，用 WSL 2 运行 Ubuntu。
-
-**完整桌面**　打开 Ubuntu-DS 控制台，在一个窗口内使用 GNOME 的 Dock、终端和应用。
+在 Windows 11 x64 上，用 WSL 2 运行 Ubuntu。只用一个应用时，可以[从 Windows「开始」菜单直接启动](docs/usage.md#直接打开一个-ubuntu-应用)，无需输入远程桌面密码。要使用带 Dock 的完整 GNOME 桌面，请安装 **Ubuntu-DS 控制台**。
 
 <p>
   <a href="https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.1.3/WSL-Ubuntu-2.1.3-Setup.exe"><img src="docs/download-windows.svg" width="195" align="middle" alt="下载 Windows 安装器"></a>
   &nbsp; <strong><a href="docs/installation.md#使用安装向导">安装与校验</a></strong>
 </p>
 
-**单个应用**　[从 Windows「开始」菜单打开 Linux 应用](docs/usage.md#直接打开一个-ubuntu-应用)。例如，把 Ubuntu 计算器作为独立窗口使用，无需输入远程桌面密码。
-
-<p>
+<p align="center">
   <a href="docs/ubuntu-ds-console.png"><img src="docs/ubuntu-ds-console-preview.webp" width="548" alt="完整桌面实拍：Ubuntu-DS 控制台内的 GNOME 桌面与左侧 Dock。点击查看原尺寸。"></a>
   <a href="docs/wslg-calculator.png"><img src="docs/wslg-calculator.png" width="185" alt="单应用实拍：Windows 上独立的 Ubuntu 计算器窗口，8 × 9 的结果为 72。点击查看原尺寸。"></a>
 </p>

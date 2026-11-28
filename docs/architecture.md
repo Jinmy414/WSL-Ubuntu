@@ -24,4 +24,4 @@ Windows 能通过 RDP 连接 Ubuntu 和 Ubuntu 应用能通过代理访问互联
 
 ## 本地数据
 
-桌面、发行版和配置由安装者在本机创建。v2.2.0 的控制台将所选格式的备份保存到安装目录的 `backups/`：VHDX 保存 Ubuntu 虚拟磁盘，TAR 保存发行版文件系统。通过 `/mnt/c` 等路径访问的宿主机文件需在 Windows 侧另行备份。连接日志默认写入 `%LOCALAPPDATA%\UbuntuDS\connection.log`。[备份与恢复](usage.md#备份发行版)
+桌面、发行版和配置由安装者在本机创建。从 v2.2.0 起，控制台将所选格式的备份保存到安装目录的 `backups/`：VHDX 保存 Ubuntu 虚拟磁盘，TAR 保存发行版文件系统。通过 `/mnt/c` 等路径访问的宿主机文件需在 Windows 侧另行备份。连接日志默认写入 `%LOCALAPPDATA%\UbuntuDS\connection.log`。[备份与恢复](usage.md#备份发行版)

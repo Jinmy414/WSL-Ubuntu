@@ -4,24 +4,24 @@
 
 ## 使用安装向导
 
-**运行前核对安装器。** 从 [v2.2.0 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.2.0) 下载 [Windows 安装器](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.0/WSL-Ubuntu-2.2.0-Setup.exe)。右键点击[固定提交中的安装器 SHA-256](https://raw.githubusercontent.com/Jinmy414/WSL-Ubuntu/51a98e555a40852fedcc43e566822442d22ed0a1/checksums/v2.2.0/WSL-Ubuntu-2.2.0-Setup.exe.sha256)，选择“链接另存为”，保存到安装器所在目录，文件名为 `WSL-Ubuntu-2.2.0-Setup.exe.sha256`。若浏览器加上了 `.txt`，请移除该后缀。在此目录打开普通 PowerShell，运行以下命令。
+**运行前核对安装器。** 从 [v2.2.1 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.2.1) 下载 [Windows 安装器](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.1/WSL-Ubuntu-2.2.1-Setup.exe)。右键点击[发行标签中的安装器 SHA-256](https://raw.githubusercontent.com/Jinmy414/WSL-Ubuntu/v2.2.1/checksums/v2.2.1/WSL-Ubuntu-2.2.1-Setup.exe.sha256)，选择“链接另存为”，保存到安装器所在目录，文件名为 `WSL-Ubuntu-2.2.1-Setup.exe.sha256`。若浏览器加上了 `.txt`，请移除该后缀。在此目录打开普通 PowerShell，运行以下命令。
 
 ```powershell
-$file = '.\WSL-Ubuntu-2.2.0-Setup.exe'
+$file = '.\WSL-Ubuntu-2.2.1-Setup.exe'
 $expected = ((Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop) -split '\s+')[0]
 (Get-FileHash -LiteralPath $file -Algorithm SHA256 -ErrorAction Stop).Hash -eq $expected
 (Get-AuthenticodeSignature -LiteralPath $file).Status
 ```
 
-第一项返回 `True` 表示安装器的 SHA-256 与固定提交中的记录一致。若为 `False`，请暂停安装，通过上面两个官方链接重新下载并核对。如果命令报错，请先检查文件名和所在目录。
+第一项返回 `True` 表示安装器的 SHA-256 与发行标签中的记录一致。若为 `False`，请暂停安装，通过上面两个官方链接重新下载并核对。如果命令报错，请先检查文件名和所在目录。
 
 第二项显示当前下载文件的 Windows 代码签名状态。若结果为 `NotSigned`，表示该文件未签名，Windows 无法通过代码签名核实发布者身份。
 
-1. 完成核对后，如决定继续安装，双击 **WSL-Ubuntu-2.2.0-Setup.exe**。
+1. 完成核对后，如决定继续安装，双击 **WSL-Ubuntu-2.2.1-Setup.exe**。
 2. 在「安装位置」选择 Windows 控制台目录。新建 Ubuntu-DS 时，为虚拟磁盘选择空目录。两处都使用本地盘符路径，各自独立，例如 `D:\UbuntuDS\App` 和 `D:\UbuntuDS\Data`。若向导显示已有 Ubuntu-DS 的磁盘位置，它将复用该发行版。
 3. 在「附加功能」勾选需要的应用，也可以全部取消。CC Switch、Clash Verge Rev、ChatGPT 桌面端和 OpenAI Codex CLI 安装在 Ubuntu 中。可勾选「陶橙桌面外观」应用壁纸、Dock 和系统动效。Codex CLI 首次使用时需要登录。
 4. 开始安装。向导显示「需要处理」时，点击当前步骤提供的按钮，例如「启用 WSL」或「安装 GNOME 桌面」。按提示创建普通 Linux 用户并设置密码，出现 Linux 命令提示符后输入 `exit` 返回向导。稍后遇到 `sudo` 提示时使用这个密码，输入时终端不会显示字符。
-5. 配置 GNOME 时，记下单独设置的远程桌面（RDP）用户名和密码。环境检查超时时，展开「查看详细信息」确认当前步骤，再点「重新检查」。需要取消正在进行的环境检查时，关闭安装向导。若提示重启 Windows，重启并登录后再次打开安装器。安装完成后转到[首次连接](#首次连接)。
+5. 配置 GNOME 时，记下单独设置的远程桌面（RDP）用户名和密码。环境检查超时时，展开「查看详细信息」确认当前步骤，再点「重新检查」。需要取消正在进行的环境检查时，关闭安装向导。若向导显示「需要重启 Windows」，保存工作后重启。如果显示「Windows 已发起重启」，等待本次重启完成。用同一 Windows 账号重新登录，打开下载的同一个安装器，核对已保存的位置和附加功能后继续。如果向导仍在确认虚拟机平台状态，可点「重新检查」。安装完成后转到[首次连接](#首次连接)。
 
 <details><summary>查看安装向导实拍</summary>
 
@@ -31,10 +31,10 @@ $expected = ((Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop) -s
 
 ## 使用 ZIP 手动安装
 
-下载 [WSL-Ubuntu-2.2.0-windows.zip](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.0/WSL-Ubuntu-2.2.0-windows.zip)。右键点击[固定提交中的 ZIP SHA-256](https://raw.githubusercontent.com/Jinmy414/WSL-Ubuntu/51a98e555a40852fedcc43e566822442d22ed0a1/checksums/v2.2.0/WSL-Ubuntu-2.2.0-windows.zip.sha256)，选择“链接另存为”，在同一目录保存为 `WSL-Ubuntu-2.2.0-windows.zip.sha256`。若浏览器加上了 `.txt`，请移除该后缀。在此目录打开普通 PowerShell，运行以下命令。
+下载 [WSL-Ubuntu-2.2.1-windows.zip](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.1/WSL-Ubuntu-2.2.1-windows.zip)。右键点击[发行标签中的 ZIP SHA-256](https://raw.githubusercontent.com/Jinmy414/WSL-Ubuntu/v2.2.1/checksums/v2.2.1/WSL-Ubuntu-2.2.1-windows.zip.sha256)，选择“链接另存为”，在同一目录保存为 `WSL-Ubuntu-2.2.1-windows.zip.sha256`。若浏览器加上了 `.txt`，请移除该后缀。在此目录打开普通 PowerShell，运行以下命令。
 
 ```powershell
-$file = '.\WSL-Ubuntu-2.2.0-windows.zip'
+$file = '.\WSL-Ubuntu-2.2.1-windows.zip'
 $expected = ((Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop) -split '\s+')[0]
 (Get-FileHash -LiteralPath $file -Algorithm SHA256 -ErrorAction Stop).Hash -eq $expected
 ```
@@ -120,7 +120,7 @@ bash setup/install-components.sh clay
 
 ## 升级与回退
 
-从已有版本升级时，先保存 Ubuntu 中的工作，再关闭旧控制台。运行新版安装器，选择原来的**安装父目录**。例如旧版位于 `D:\UbuntuDS\App\WSL-Ubuntu-2.1.3-windows`，就选择 `D:\UbuntuDS\App`。向导会在该父目录下创建并列的 `WSL-Ubuntu-2.2.0-windows` 目录，复用已注册的 `Ubuntu-DS`，并将桌面快捷方式指向新版。旧版的 `backups` 仍在原目录，清理旧版前请先保存其中的备份。
+从已有版本升级时，先保存 Ubuntu 中的工作，再关闭旧控制台。运行新版安装器，选择原来的**安装父目录**。例如旧版位于 `D:\UbuntuDS\App\WSL-Ubuntu-2.2.0-windows`，就选择 `D:\UbuntuDS\App`。向导会在该父目录下创建并列的 `WSL-Ubuntu-2.2.1-windows` 目录，复用已注册的 `Ubuntu-DS`，并将桌面快捷方式指向新版。旧版的 `backups` 仍在原目录，清理旧版前请先保存其中的备份。
 
 向导仅在检测到缺少所需 Windows 或 WSL 组件时提示「启用 WSL」。若提示无法确认就绪状态，展开详细信息，检查 WSL 服务和当前账号权限，再点「重新检查」。如果本机已有工作站却提示「安装 Ubuntu」，先用 `wsl.exe --list --verbose` 核对名称和 WSL 版本。只需要更新 Windows 端时，也可以使用下面的 ZIP 方式。两个版本的差异见[更新记录](../CHANGELOG.md)。
 

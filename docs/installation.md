@@ -75,7 +75,7 @@ Windows 安装程序默认使用 ZIP 内的 `bin\UbuntuDS-Console.exe`，创建�
 
 ## 首次连接
 
-双击 Windows 桌面的 **Ubuntu-DS Console**。看到「请在远程桌面窗口完成登录」时，在 Windows 远程桌面提示框中输入配置 GNOME 时设置的 **RDP 用户名和密码**。安装软件时使用的 `sudo` 密码属于 Linux 用户。看到带 Dock 的 GNOME 桌面后，首次登录即已完成。
+双击 Windows 桌面的 **Ubuntu-DS Console**。看到「请在远程桌面窗口完成登录」时，在 Windows 远程桌面提示框中输入配置 GNOME 时设置的 **RDP 用户名和密码**。安装软件时使用的 `sudo` 密码属于 Linux 用户。进入 GNOME 桌面后，打开一个 Ubuntu 应用即可确认首次登录成功。
 
 若提示验证证书，打开远程桌面提示中的证书详情，查看 SHA-1 指纹。可以与 Ubuntu 安装末尾输出的指纹核对，也可以在 Ubuntu-DS 的默认桌面用户终端重新读取本地证书。
 

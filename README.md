@@ -3,8 +3,8 @@
 在 Windows 11 x64 上，用 WSL 2 运行完整的 Ubuntu GNOME 桌面。
 
 <p>
-  <a href="https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.1.0/WSL-Ubuntu-2.1.0-Setup.exe"><img src="docs/download-windows.svg" width="220" align="middle" alt="下载 Windows 安装器"></a>
-  &nbsp; <strong><a href="docs/installation.md#使用安装向导">首次安装指南 →</a></strong>
+  <a href="https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.1.0/WSL-Ubuntu-2.1.0-Setup.exe"><img src="docs/download-windows.svg" width="195" align="middle" alt="下载 Windows 安装器"></a>
+  &nbsp; <strong><a href="docs/installation.md#使用安装向导">安装指南</a></strong>
 </p>
 
 [![Ubuntu-DS 控制台内的 GNOME 桌面，底部显示 CPU、内存和运行时间。点击查看原图。](docs/ubuntu-ds-console-preview.webp)](docs/ubuntu-ds-console.png)

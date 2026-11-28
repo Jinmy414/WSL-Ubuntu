@@ -1,6 +1,6 @@
 # ![WSL-Ubuntu](docs/workstation-cover.webp)
 
-在 Windows 11 x64 上用 WSL 2 运行 Ubuntu。可以打开完整的 GNOME 桌面，也可以从 Windows「开始」菜单单独启动 Linux 应用。
+在 Windows 11 x64 上通过 WSL 2 使用完整的 Ubuntu GNOME 桌面。也可以[从 Windows「开始」菜单直接打开单个 Linux 应用](docs/usage.md#直接打开一个-ubuntu-应用)，无需输入远程桌面密码。
 
 <p>
   <a href="https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.1.3/WSL-Ubuntu-2.1.3-Setup.exe"><img src="docs/download-windows.svg" width="195" align="middle" alt="下载 Windows 安装器"></a>

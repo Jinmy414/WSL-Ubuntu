@@ -31,13 +31,18 @@ wsl.exe -d Ubuntu-DS-RestoreCheck -- ls /home
 
 在副本中打开自己的文件，核对关键文件的内容。控制台仍连接原来的 `Ubuntu-DS`。使用 `--import` 时，副本的磁盘与原始备份可以分别保留。[微软 WSL 导入与导出命令](https://learn.microsoft.com/zh-cn/windows/wsl/basic-commands)
 
-如果导出 VHDX 时报 `ERROR_SHARING_VIOLATION`，请先保存工作、关闭使用 Ubuntu-DS 的程序，并确认 `wsl --list --verbose` 显示它已停止，再重试。仍被占用时，也可以在目标目录空间充足的情况下使用 TAR 备份。为输出文件选一个新名字。
+如果导出 VHDX 时报 `ERROR_SHARING_VIOLATION`，先保存工作，关闭使用 Ubuntu-DS 的程序，再重试。`wsl --list --verbose` 显示 `Stopped` 后，Windows 仍可能占用虚拟磁盘。若重试后仍报错，可在空间充足的目录下使用 TAR 导出文件系统，为每份备份选一个新文件名。
 
 ```powershell
 wsl.exe --export Ubuntu-DS "D:\Backups\Ubuntu-DS-文件备份.tar"
 ```
 
-等命令成功退出后，按上面的步骤验证。导入 TAR 时把 VHDX 路径换成 TAR 路径，把 `--vhd` 换成 `--version 2`。
+等导出命令成功退出后，选择未使用的发行版名称和空目录，导入 TAR 并在副本中核对自己的文件。
+
+```powershell
+wsl.exe --import Ubuntu-DS-TarCheck D:\WSL\TarCheck "D:\Backups\Ubuntu-DS-文件备份.tar" --version 2
+wsl.exe -d Ubuntu-DS-TarCheck -- ls /home
+```
 
 ## 直接打开一个 Ubuntu 应用
 

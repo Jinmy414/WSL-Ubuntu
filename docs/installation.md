@@ -4,7 +4,7 @@
 
 ## 使用安装向导
 
-1. 从 [v2.1.2 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.2) 下载并运行 **WSL-Ubuntu-2.1.2-Setup.exe**。
+1. 从 [v2.1.3 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.3) 下载并运行 **WSL-Ubuntu-2.1.3-Setup.exe**。
 2. 在「安装位置」选择 Windows 控制台目录。新建 Ubuntu-DS 时，为虚拟磁盘选择空目录。两处都使用本地盘符路径，各自独立，例如 `D:\UbuntuDS\App` 和 `D:\UbuntuDS\Data`。若向导显示已有 Ubuntu-DS 的磁盘位置，它将复用该发行版。
 3. 在「附加功能」勾选需要的应用，也可以全部取消。CC Switch、Clash Verge Rev、ChatGPT 桌面端和 OpenAI Codex CLI 安装在 Ubuntu 中。可勾选「陶橙桌面外观」应用壁纸、Dock 和系统动效。Codex CLI 首次使用时需要登录。
 4. 开始安装。向导显示「需要处理」时，点击当前步骤提供的按钮，例如「启用 WSL」或「安装 GNOME 桌面」。按提示创建普通 Linux 用户并设置密码，出现 Linux 命令提示符后输入 `exit` 返回向导。稍后遇到 `sudo` 提示时使用这个密码，输入时终端不会显示字符。
@@ -18,10 +18,10 @@
 
 ## 使用 ZIP 手动安装
 
-从 [v2.1.2 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.2) 下载 **WSL-Ubuntu-2.1.2-windows.zip** 和对应的 `.sha256` 文件。在下载目录打开 PowerShell，运行以下命令，将结果与校验文件第一列核对。
+从 [v2.1.3 发布页](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.1.3) 下载 **WSL-Ubuntu-2.1.3-windows.zip** 和对应的 `.sha256` 文件。在下载目录打开 PowerShell，运行以下命令，将结果与校验文件第一列核对。
 
 ```powershell
-Get-FileHash .\WSL-Ubuntu-2.1.2-windows.zip -Algorithm SHA256
+Get-FileHash .\WSL-Ubuntu-2.1.3-windows.zip -Algorithm SHA256
 ```
 
 将 ZIP 解压到 Windows 本地磁盘的固定目录。接下来的命令都从包含 `bin` 和 `setup` 的解压目录运行。
@@ -105,7 +105,7 @@ bash setup/install-components.sh clay
 
 ## 升级与回退
 
-从已有版本升级时，先保存 Ubuntu 中的工作，再关闭旧控制台。运行新版安装器，选择原来的**安装父目录**。例如旧版位于 `D:\UbuntuDS\App\WSL-Ubuntu-2.1.1-windows`，就选择 `D:\UbuntuDS\App`。向导会创建并列的新版目录，复用已注册的 `Ubuntu-DS`，并将桌面快捷方式指向新版。旧版的 `backups` 仍在原目录，清理旧版前请先保存其中的备份。
+从已有版本升级时，先保存 Ubuntu 中的工作，再关闭旧控制台。运行新版安装器，选择原来的**安装父目录**。例如旧版位于 `D:\UbuntuDS\App\WSL-Ubuntu-2.1.2-windows`，就选择 `D:\UbuntuDS\App`。向导会在该父目录下创建并列的 `WSL-Ubuntu-2.1.3-windows` 目录，复用已注册的 `Ubuntu-DS`，并将桌面快捷方式指向新版。旧版的 `backups` 仍在原目录，清理旧版前请先保存其中的备份。
 
 如果本机已有工作站，向导却提示「安装 Ubuntu」，先用 `wsl.exe --list --verbose` 核对名称和 WSL 版本。只需要更新 Windows 端时，也可以使用下面的 ZIP 方式。两个版本的差异见[更新记录](../CHANGELOG.md)。
 

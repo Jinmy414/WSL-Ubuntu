@@ -13,6 +13,9 @@
    ```
 
 3. **服务已启动，Windows 握手失败。** 看到 `[RDP] Windows 本地端口 3393 握手失败。` 时，继续看下一行。如果显示「Windows 未发现端口监听」，检查 Ubuntu 的 IPv4 中继和 WSL 本地端口转发。在 PowerShell 运行 `wsl.exe -d Ubuntu-DS -- ss -ltn` 查看 Ubuntu 侧监听端口。应由中继监听 `127.0.0.1:3393` 并转发到 `[::1]:3391`。如果显示「端口已有监听」，在 PowerShell 运行 `Get-NetTCPConnection -LocalPort 3393 -State Listen | Select-Object LocalAddress,OwningProcess`，按进程号确认监听者。若确认是其他应用占用，调整该应用后再点「连接桌面」。
+
+   如果显示「服务拒绝安全协商（0x00000003），尚未进入账号登录」，说明 RDP 服务已响应，并报告认证证书不可用。在 Ubuntu-DS 中以配置桌面的普通用户运行 `grdctl --headless status`，核对 TLS 证书和私钥的配置路径，保留默认的凭据隐藏设置。
+
 4. **Windows 握手成功，仍停在登录窗口。** 看到 `[RDP] Windows 本地端口 3393 握手成功。` 表示本机 RDP 端点已经响应，诊断到此尚未验证账号或证书。在远程桌面窗口使用配置 GNOME 时设置的 RDP 凭据；若出现证书提示，按[首次连接](installation.md#首次连接)核对指纹。需要单独查看客户端提示时，可从安装目录运行 `bin\ds-desktop.cmd`。
 
 ### 桌面断线后重连

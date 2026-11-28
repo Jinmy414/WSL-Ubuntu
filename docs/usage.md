@@ -71,6 +71,16 @@ sudo apt install --no-install-recommends gnome-calculator
 
 </details>
 
+### 从 Windows 打开一份文件
+
+已安装 GNOME 文本编辑器时，可以从 PowerShell 直接打开 Windows 上的文本文件。例如，要编辑 `D:\工作资料\笔记.txt`，运行下面的命令。将目录和文件名换成自己的。
+
+```powershell
+wsl.exe -d Ubuntu-DS --cd "D:\工作资料" --exec gnome-text-editor --standalone "笔记.txt"
+```
+
+编辑器会在独立窗口中打开。按 **Ctrl+S** 保存后，从 Windows 再次打开同一文件即可看到修改。
+
 ### 搜不到应用时
 
 1. 在「开始 → 所有应用」中查看 **Ubuntu-DS** 分组。也可以在 Windows PowerShell 中列出带发行版后缀的入口，再按显示的名称搜索。

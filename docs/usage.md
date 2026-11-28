@@ -46,9 +46,11 @@ wsl.exe -d Ubuntu-DS-TarCheck -- ls /home
 
 ## 直接打开一个 Ubuntu 应用
 
-按 **Windows 键**打开「开始」，搜索已安装的应用名称。例如，搜索 `Calculator`，选择 **Calculator (Ubuntu-DS)**。名称末尾的 `(Ubuntu-DS)` 表示它来自这套工作站。可用入口随 Ubuntu-DS 中安装的应用而变化。
+按 **Windows 键**打开「开始」，搜索已安装的应用名称。例如，搜索 `Calculator`，选择 **Calculator (Ubuntu-DS)**。名称末尾的 `(Ubuntu-DS)` 表示它来自这套工作站。显示名称可能随系统语言变化，例如窗口标题可能显示为「计算器 (Ubuntu-DS)」。可用入口取决于 Ubuntu-DS 中已安装的应用。
 
-WSLg 将应用窗口显示在 Windows 桌面上，可以用 **Alt+Tab** 在它和 Windows 应用之间切换。单独使用应用无需先打开控制台或输入 RDP 密码。要回到带 Dock 的完整 GNOME 桌面，打开 **Ubuntu-DS Console**，通过 RDP 连接原来的桌面会话。
+WSLg 将应用窗口显示在 Windows 桌面上，可以用 **Alt+Tab** 在它和 Windows 应用之间切换。「开始」菜单的快捷方式通过 WSL 自带的 `wslg.exe` 启动应用，无需先打开控制台或输入 RDP 密码。要回到带 Dock 的完整 GNOME 桌面，打开 **Ubuntu-DS Console**，通过 RDP 连接原来的桌面会话。
+
+独立应用与控制台共用同一个 Ubuntu-DS 发行版。在控制台选择「关机」或按默认设置关闭控制台窗口，都会停止该发行版。请先保存独立应用中的工作。
 
 ### 搜不到应用时
 

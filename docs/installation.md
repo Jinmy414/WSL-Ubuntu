@@ -15,7 +15,7 @@ $expected = ((Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop) -s
 
 第一项返回 `True` 表示安装器的 SHA-256 与发布页提供的摘要一致。`False` 表示两者不一致，请暂停安装，从同一发布页重新下载两个文件再核对。如果命令报错，请先检查文件名和所在目录。
 
-第二项检查 Windows 代码签名。v2.1.3 的安装器曾返回 `NotSigned`。请查看上面命令对当前下载文件返回的状态；若为 `NotSigned`，Windows 无法通过代码签名核实发布者身份。
+第二项显示当前下载文件的 Windows 代码签名状态。若结果为 `NotSigned`，表示该文件未签名，Windows 无法通过代码签名核实发布者身份。
 
 1. 完成核对后，如决定继续安装，双击 **WSL-Ubuntu-2.2.0-Setup.exe**。
 2. 在「安装位置」选择 Windows 控制台目录。新建 Ubuntu-DS 时，为虚拟磁盘选择空目录。两处都使用本地盘符路径，各自独立，例如 `D:\UbuntuDS\App` 和 `D:\UbuntuDS\Data`。若向导显示已有 Ubuntu-DS 的磁盘位置，它将复用该发行版。
@@ -123,6 +123,6 @@ bash setup/install-components.sh clay
 向导仅在检测到缺少所需 Windows 或 WSL 组件时提示「启用 WSL」。若提示无法确认就绪状态，展开详细信息，检查 WSL 服务和当前账号权限，再点「重新检查」。如果本机已有工作站却提示「安装 Ubuntu」，先用 `wsl.exe --list --verbose` 核对名称和 WSL 版本。只需要更新 Windows 端时，也可以使用下面的 ZIP 方式。两个版本的差异见[更新记录](../CHANGELOG.md)。
 
 - 更新 Windows 控制台时，把新版解压到独立目录，保留旧版目录和下载包。在新目录打开 PowerShell，运行[安装前检查](#安装前检查)中的 Windows 命令。通过后，从同一目录运行 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup\install-windows.ps1`，即可更新桌面快捷方式。回退时可直接打开旧目录中的控制台，或把快捷方式指回旧版。
-- 更新 Ubuntu 里的 GNOME、RDP 或代理服务前，先保存工作并用现有控制台导出 `Ubuntu-DS` 的 VHDX 备份。Windows 控制台与 Ubuntu 服务分别安装。若升级同时改动了 Ubuntu，回退时也需要恢复对应的 Ubuntu 备份。
+- 更新 Ubuntu 里的 GNOME、RDP 或代理服务前，先保存工作并用当前安装的控制台备份 `Ubuntu-DS`。旧版可导出 VHDX；支持格式选择的版本也可选 TAR。[备份格式与恢复步骤](usage.md#备份发行版)Windows 控制台与 Ubuntu 服务分别安装。若升级同时改动了 Ubuntu，回退时也需要恢复对应的 Ubuntu 备份。
 
 [控制台日常操作](usage.md) · [返回项目首页](../README.md)

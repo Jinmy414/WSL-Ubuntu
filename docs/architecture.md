@@ -4,7 +4,7 @@
 
 <img src="desktop-paths.svg" width="480" alt="控制台经 mstsc 和 IPv4 回环中继连接 GNOME 桌面；开始菜单通过 WSLg 打开独立应用窗口。">
 
-从「开始」选择带 `(Ubuntu-DS)` 后缀的应用时，WSL 通过 WSLg 显示该窗口，无需先登录完整桌面。WSLg 自行管理底层 RDP 连接。两个入口中的应用和文件都属于同一发行版，停止发行版会结束其中运行的应用。[单应用启动步骤](usage.md#直接打开一个-ubuntu-应用) · [微软 WSLg 架构](https://github.com/microsoft/wslg#wslgd)
+从「开始」选择带 `(Ubuntu-DS)` 后缀的应用时，WSL 通过 WSLg 显示该窗口，无需先登录完整桌面。WSLg 自行管理底层 RDP 连接。这两个入口可以运行同一发行版中安装的应用，停止发行版会结束其中运行的应用。[单应用启动步骤](usage.md#直接打开一个-ubuntu-应用) · [微软 WSLg 架构](https://github.com/microsoft/wslg#wslgd)
 
 ## Windows 桌面连接
 
@@ -24,4 +24,4 @@ Windows 能通过 RDP 连接 Ubuntu 和 Ubuntu 应用能通过代理访问互联
 
 ## 本地数据
 
-桌面、发行版和配置由安装者在本机创建。`backups/` 保存本机导出的 VHDX。连接日志默认写入 `%LOCALAPPDATA%\UbuntuDS\connection.log`。
+桌面、发行版和配置由安装者在本机创建。v2.2.0 的控制台将所选格式的备份保存到安装目录的 `backups/`：VHDX 保存 Ubuntu 虚拟磁盘，TAR 保存发行版文件系统。通过 `/mnt/c` 等路径访问的宿主机文件需在 Windows 侧另行备份。[备份与恢复](usage.md#备份发行版)连接日志默认写入 `%LOCALAPPDATA%\UbuntuDS\connection.log`。

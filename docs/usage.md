@@ -31,7 +31,7 @@
 
 ## 验证备份能否恢复
 
-在 Windows PowerShell 运行 `wsl.exe --list --verbose`。为副本选择**未使用的发行版名称**，准备**有足够空间的空目录**。按备份格式选择下面一条命令，把安装目录和备份文件路径换成自己的。使用独立名称可保留原来的 Ubuntu-DS，控制台仍指向原工作站。[微软 WSL 导入与导出说明](https://learn.microsoft.com/zh-cn/windows/wsl/basic-commands)
+先保存原工作站中打开的文件（包括 WSLg 窗口），关闭原控制台。在 Windows PowerShell 运行 `wsl.exe --list --verbose`，确认原发行版 `Ubuntu-DS` 显示为 `Stopped` 后再继续。为副本选择**未使用的发行版名称**，准备**有足够空间的空目录**。按备份格式选择下面一条命令，把安装目录和备份文件路径换成自己的。导入命令会以所选名称注册副本并保留原工作站。[微软 WSL 导入与导出说明](https://learn.microsoft.com/zh-cn/windows/wsl/basic-commands)
 
 **从 VHDX 导入磁盘副本**
 
@@ -45,7 +45,7 @@ wsl.exe --import Ubuntu-DS-VhdCheck D:\WSL\VhdCheck "D:\Backups\Ubuntu-DS-备份
 wsl.exe --import Ubuntu-DS-TarCheck D:\WSL\TarCheck "D:\Backups\Ubuntu-DS-备份时间.tar" --version 2
 ```
 
-如果两套系统启动后，其桌面服务会在同一网络地址监听相同端口（例如 RDP 中继的 3393），同时运行可能争用端口。此时先保存工作并关闭原工作站，再启动副本核对文件；核对完毕并停止副本后，再打开原工作站。
+验证期间请保持原控制台关闭，用下面的 `wsl.exe -d` 命令按名称进入副本。控制台的 WSL 启停命令指定 `Ubuntu-DS`，而远程桌面客户端连接固定地址 `127.0.0.1:3393`。如果原机和副本同时提供同一端口，可能发生端口冲突或连到另一套桌面。
 
 以 TAR 副本为例，下面的命令查看登录用户和现有主目录。检查 VHDX 副本时，把发行版名称换成上面导入 VHDX 时使用的名称。
 
@@ -54,7 +54,7 @@ wsl.exe -d Ubuntu-DS-TarCheck -- whoami
 wsl.exe -d Ubuntu-DS-TarCheck -- ls -l /home
 ```
 
-若默认进入 root，可在 PowerShell 运行 `wsl.exe -d Ubuntu-DS-TarCheck -u 原Linux用户名`，将最后一项换成备份中已有的普通账号。进入副本后用 `id` 核对身份、用 `cd ~` 进入主目录，打开一份熟悉的文档核对内容和访问权限。结束时保存工作、输入 `exit`，再在 PowerShell 运行 `wsl.exe --terminate Ubuntu-DS-TarCheck` 停止这个副本。
+若默认进入 root，可在 PowerShell 运行 `wsl.exe -d Ubuntu-DS-TarCheck -u 原Linux用户名`，将最后一项换成备份中已有的普通账号。进入副本后用 `id` 核对身份、用 `cd ~` 进入主目录，打开一份熟悉的文档核对内容和访问权限。结束时保存工作、输入 `exit`，再在 PowerShell 运行 `wsl.exe --terminate Ubuntu-DS-TarCheck` 停止这个副本。用 `wsl.exe --list --verbose` 确认副本显示为 `Stopped` 后，再打开原控制台。
 
 ## 直接打开一个 Ubuntu 应用
 
@@ -114,6 +114,6 @@ wsl.exe -d Ubuntu-DS --cd "D:\工作资料" --exec gnome-text-editor --standalon
 wsl.exe -d Ubuntu-DS --exec env GDK_BACKEND=wayland WAYLAND_DISPLAY=/mnt/wslg/runtime-dir/wayland-0 gnome-text-editor --standalone
 ```
 
-**Ubuntu-DS Console** 连接名为 `Ubuntu-DS` 的发行版。若在另一个 Ubuntu 实例中安装应用，应用和文件会保存在所选实例里。在控制台关机或按默认设置关窗会停止 `Ubuntu-DS`，请先保存在该发行版中打开的工作。
+应用安装在所选发行版的 Linux 文件系统中。保存在 Linux 主目录的文件属于该实例；通过 `/mnt/c`、`/mnt/d` 等挂载路径编辑的文件仍保存在对应的 Windows 磁盘上。在控制台关机或按默认设置关窗会停止 `Ubuntu-DS`，请先保存在该发行版中打开的工作。
 
 [连接和网络排查](troubleshooting.md) · [返回项目首页](../README.md)

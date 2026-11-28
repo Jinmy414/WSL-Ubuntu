@@ -1,6 +1,9 @@
 # 问题反馈与文档改进
 
-欢迎通过[公开议题](https://github.com/Jinmy414/WSL-Ubuntu/issues)反馈安装、连接或使用问题。请注明下载版本、安装方式（EXE 或 ZIP）、Windows 和 WSL 版本，并记录复现步骤。桌面无法连接时，运行安装目录内的 `bin\ds-doctor.cmd`，附上与问题相关的检测结果。 [连接和网络排查](docs/troubleshooting.md)
+反馈问题时，请注明 Windows、WSL 和 Ubuntu 版本，并写下复现步骤。[提交公开议题](https://github.com/Jinmy414/WSL-Ubuntu/issues)
+
+- 使用控制台时，请注明项目版本及安装方式（EXE 或 ZIP）。完整桌面无法连接时，可附上安装目录内 `bin\ds-doctor.cmd` 的相关结果。[连接和网络排查](docs/troubleshooting.md)
+- 单独使用 WSLg 应用时，请注明应用名称，以及从 Windows「开始」菜单、从对应 Ubuntu 终端启动时各自看到什么。[单应用排查](docs/usage.md#搜不到应用时)
 
 公开仓库接受安装指南、排查说明等用户文档的修订。提交文档拉取请求时，请指出哪一步容易出错、适用版本和你验证过的操作。控制台与安装向导由维护者在私有仓库开发。
 

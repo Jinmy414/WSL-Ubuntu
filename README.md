@@ -1,6 +1,6 @@
 # ![WSL-Ubuntu](docs/workstation-cover.webp)
 
-在 Windows 11 x64 上，用 WSL 2 运行 Ubuntu。只用一个应用时，可以[从 Windows「开始」菜单直接启动](docs/usage.md#直接打开一个-ubuntu-应用)，无需输入远程桌面密码。要使用带 Dock 的完整 GNOME 桌面，请安装 **Ubuntu-DS 控制台**。
+在 Windows 11 x64 上，用 WSL 2 运行 Ubuntu。[首次安装并打开一个 Ubuntu 应用](docs/usage.md#首次只安装一个图形应用)，无需下载控制台或登录远程桌面。要使用带 Dock 的完整 GNOME 桌面，请安装 **Ubuntu-DS 控制台**。
 
 <p>
   <a href="https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.0/WSL-Ubuntu-2.2.0-Setup.exe"><img src="docs/download-windows.svg" width="195" align="middle" alt="下载 Windows 安装器"></a>

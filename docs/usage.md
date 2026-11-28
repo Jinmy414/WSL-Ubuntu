@@ -94,7 +94,7 @@ sudo apt install --no-install-recommends gnome-calculator
 wsl.exe -d Ubuntu --exec gnome-calculator
 ```
 
-若提示找不到 `gnome-calculator`，回到同一发行版执行上面的安装命令。若提示无法打开显示，先确认该发行版的 VERSION 为 2，再按微软说明检查 WSLg。[微软 WSL 图形应用指南](https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/gui-apps)
+若提示找不到 `gnome-calculator`，回到同一发行版执行上面的安装命令。若提示 `Failed to open display` 或 `cannot open display`，请[检查 Windows 上的 WSLg 图形支持](troubleshooting.md#独立应用提示无法打开显示)。
 
 ### 从 Windows 打开一份文件
 

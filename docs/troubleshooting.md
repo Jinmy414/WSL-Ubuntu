@@ -33,6 +33,22 @@ wsl.exe -d Ubuntu-DS -- journalctl --user -u ds-shell-headless.service --since "
 
 普通重连会让 Ubuntu-DS 继续运行。默认关闭整个控制台窗口或选择「关机」会停止发行版，也会结束其中的应用。需要关机时先保存 GNOME 桌面及独立 WSLg 窗口里的工作。只想退出全屏时按 Esc。
 
+## 独立应用提示无法打开显示
+
+从 Windows 启动计算器遇到 `Failed to open display` 或 `cannot open display` 时，在 **Windows PowerShell** 运行以下命令。将最后一行的 `Ubuntu` 换成列表里的实际发行版名称。
+
+```powershell
+wsl.exe --list --verbose
+wsl.exe --version
+wsl.exe -d Ubuntu --exec gnome-calculator --version
+```
+
+- 第一条中，所选发行版的 `VERSION` 应为 `2`。如果显示 `1`，可按[首次安装步骤](usage.md#首次只安装一个图形应用)另建 WSL 2 实例。
+- 第二条应列出 **WSLg** 版本。如果没有这一项或命令不受支持，按[微软图形应用安装指南](https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/gui-apps)更新 WSL。
+- 最后一条只查询计算器版本。若提示找不到程序，请在同一发行版安装 `gnome-calculator`。若显示版本号但运行计算器仍报显示错误，请检查 Windows 的 `%UserProfile%\.wslconfig`。图形支持默认开启。如果文件中已有 `[wsl2]` 下的 `guiApplications=false`，可改为 `true`。保存所有发行版里的工作并关闭控制台后，在 PowerShell 运行 `wsl.exe --shutdown` 会停止所有 WSL 发行版，下次启动即应用新配置。[微软 WSL 配置说明](https://learn.microsoft.com/zh-cn/windows/wsl/wsl-config)
+
+再次从 PowerShell 运行 `wsl.exe -d Ubuntu --exec gnome-calculator`。若已经出现独立窗口，接下来可检查[「开始」菜单的应用入口](usage.md#搜不到应用时)。若仍报同一错误，可在[缺陷报告](https://github.com/Jinmy414/WSL-Ubuntu/issues/new?template=bug.yml)中选择「WSLg 单应用或 Windows『开始』菜单」，附上上述版本和报错。
+
 ## Ubuntu 应用的代理未生效
 
 `ds-proxy-watch` 默认使用 Ubuntu 内的 Clash 混合端口 `7897`，也可以切换到跟随 Windows 的手动 HTTP/HTTPS 系统代理。诊断脚本报告 Windows 代理开关、Ubuntu 所选代理、可达性和 GNOME 代理模式，输出中省略代理地址和凭据。若需验证命令实际使用的路径，从安装目录或 ZIP 解压目录运行以下 PowerShell 命令。
@@ -64,7 +80,7 @@ sudo /usr/local/bin/ds-proxy-watch --mode windows
 
 ## 提交问题
 
-附上出错步骤、Windows 和 WSL 版本、Ubuntu 版本，以及 `ds-doctor` 的相关结果。先删除日志中的真实用户名、主机路径、局域网地址、代理凭据及桌面截图里的私人内容。
+附上出错步骤、Windows、WSL 和 Ubuntu 版本。完整桌面连接问题可附上 `ds-doctor` 的相关结果。独立应用问题请说明从 PowerShell 启动时的输出，以及「开始」菜单能否找到应用。先删除日志中的真实用户名、主机路径、局域网地址、代理凭据及桌面截图里的私人内容。
 
 
 ## GPU / CUDA 环境检查

@@ -4,7 +4,7 @@
 
 在 Windows 11 x64 上双击 **Ubuntu-DS Console**，通过本机远程桌面（RDP）进入 WSL 2 中的 GNOME。回到熟悉的 Ubuntu 桌面，继续使用原有的应用、项目和个人配置。
 
-**[下载 Windows 安装器](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.1/WSL-Ubuntu-2.2.1-Setup.exe)**　·　[下载 ZIP](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.1/WSL-Ubuntu-2.2.1-windows.zip)　·　[v2.2.1 发布说明与校验值](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.2.1)
+[<img src="docs/download-windows.svg" width="195" height="36" align="middle" alt="下载 Windows 安装器">](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.1/WSL-Ubuntu-2.2.1-Setup.exe)　·　[下载 ZIP](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.1/WSL-Ubuntu-2.2.1-windows.zip)　·　[v2.2.1 发布说明与校验值](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.2.1)
 
 [安装指南](docs/installation.md#使用安装向导) · [首次登录](docs/installation.md#首次连接) · [控制台](docs/usage.md) · [联系维护者](#联系)
 

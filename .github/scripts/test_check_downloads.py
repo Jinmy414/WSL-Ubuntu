@@ -19,6 +19,7 @@ spec.loader.exec_module(checker)
 EXE = "WSL-Ubuntu-9.8.7-Setup.exe"
 ZIP = "WSL-Ubuntu-9.8.7-windows.zip"
 BASE_URL = "https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v9.8.7/"
+BUTTON = '<img src="docs/download-windows.svg" width="195" height="36" align="middle" alt="下载 Windows 安装器">'
 
 
 def digest(data):
@@ -28,13 +29,13 @@ def digest(data):
 class HomepageDownloadTests(unittest.TestCase):
     exe_url = BASE_URL + EXE
     zip_url = BASE_URL + ZIP
-    installer = f"[下载 Windows 安装器]({exe_url})"
+    installer = f"[{BUTTON}]({exe_url})"
     archive = f"[下载 Windows ZIP]({zip_url})"
 
     def check(self, *sections):
         checker.check_homepage("\n\n".join(sections), self.exe_url, self.zip_url)
 
-    def test_visible_text_links_in_prose_and_table(self):
+    def test_installer_button_and_zip_link_in_table(self):
         table = f"| 安装方式 | 下载 |\n| --- | --- |\n| 手动安装 | {self.archive} |"
         self.check(f"**{self.installer}** · [ZIP 安装指南](docs/installation.md)", table)
 
@@ -49,9 +50,13 @@ class HomepageDownloadTests(unittest.TestCase):
             with self.subTest(case=case), self.assertRaises(ValueError):
                 self.check(*sections)
 
-    def test_image_buttons_cannot_replace_the_text_link(self):
+    def test_installer_button_requires_the_original_image_and_accessible_label(self):
         html_button = f'<a href="{self.exe_url}"><img src="docs/download-windows.svg" alt="下载 Windows 安装器"></a>'
         cases = (
+            (f"[下载 Windows 安装器]({self.exe_url})", self.archive),
+            (self.installer.replace("download-windows.svg", "unrelated.svg"), self.archive),
+            (self.installer.replace('alt="下载 Windows 安装器"', 'alt=""'), self.archive),
+            (self.installer.replace("<img ", "<img hidden "), self.archive),
             (html_button, self.archive),
             (f'<a href="{self.exe_url}">下载 Windows 安装器</a>', self.archive),
             (f'[![下载 Windows 安装器](docs/download-windows.svg)]({self.exe_url})', self.archive),
@@ -168,7 +173,7 @@ class ReleaseTagTests(unittest.TestCase):
         (self.checkout / self.records).mkdir(parents=True)
         self.files = {EXE: b"installer", ZIP: b"archive"}
         self.write_checkout_pins(self.files)
-        readme = f"[下载 Windows 安装器]({BASE_URL + EXE}) · [下载 ZIP]({BASE_URL + ZIP})"
+        readme = f"[{BUTTON}]({BASE_URL + EXE}) · [下载 ZIP]({BASE_URL + ZIP})"
         (self.checkout / "README.md").write_text(readme, encoding="utf-8")
         self.git(self.checkout, "init", "-q", "-b", "main")
         self.git(self.checkout, "add", ".")

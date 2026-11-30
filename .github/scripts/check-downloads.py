@@ -30,6 +30,7 @@ class HomepageLinks(HTMLParser):
         self.href = href
         self.native = native
         self.label = []
+        self.installer_button = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -38,6 +39,11 @@ class HomepageLinks(HTMLParser):
             self.hidden_tags.append(tag)
         if tag == "a":
             self.start_link(attrs.get("href"), native=False)
+        elif (tag == "img" and self.href and not hidden and not self.hidden_tags
+              and attrs.get("src") == "docs/download-windows.svg"
+              and attrs.get("alt") == "下载 Windows 安装器"):
+            self.installer_button = True
+            self.handle_data(attrs["alt"])
 
     def handle_data(self, data):
         if self.href is not None and not self.hidden_tags:
@@ -45,21 +51,22 @@ class HomepageLinks(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "a" and self.href is not None:
-            self.links.append(("".join(self.label).strip(), self.href, self.native))
+            self.links.append(("".join(self.label).strip(), self.href, self.native, self.installer_button))
             self.href = None
         if self.hidden_tags and self.hidden_tags[-1] == tag:
             self.hidden_tags.pop()
 
-    def require_download(self, url, label_matches, suffix):
+    def require_download(self, url, label_matches, suffix, *, require_button=False):
         matches = []
-        for label, href, native in self.links:
+        for label, href, native, button in self.links:
             filename = urlsplit(href).path.rsplit("/", 1)[-1].lower()
             product_file = filename.startswith("wsl-ubuntu-") and filename.endswith(suffix)
             has_label = label_matches(label, href)
             if has_label or product_file or href == url:
-                matches.append((href, native and has_label))
+                matches.append((href, native and has_label and (button or not require_button)))
         if matches != [(url, True)]:
-            raise ValueError(f"Expected one visible Markdown download link to {url}")
+            kind = "installer button" if require_button else "download link"
+            raise ValueError(f"Expected one visible Markdown {kind} to {url}")
 
 
 def check_homepage(readme, exe_url, zip_url):
@@ -84,7 +91,7 @@ def check_homepage(readme, exe_url, zip_url):
     def is_zip_download(label, href):
         return "ZIP" in label.upper() and ("下载" in label or href.startswith(("http://", "https://")))
 
-    page.require_download(exe_url, lambda label, _: label == "下载 Windows 安装器", "-setup.exe")
+    page.require_download(exe_url, lambda label, _: label == "下载 Windows 安装器", "-setup.exe", require_button=True)
     page.require_download(zip_url, is_zip_download, "-windows.zip")
 
 

@@ -1,10 +1,8 @@
 # 工作原理
 
-同一个 `Ubuntu-DS` 发行版可以提供完整桌面，也可以把单个应用显示在 Windows 上。两个入口使用不同的图形会话。
+Windows 控制台连接 Ubuntu-DS 中的 GNOME 桌面。PowerShell 可以直接打开同一发行版的 Linux 终端，访问该用户的项目和工具。[打开工作站终端](usage.md#直接进入原工作站终端)
 
-<img src="desktop-paths.svg" width="480" alt="控制台经 mstsc 和 IPv4 回环中继连接 GNOME 桌面；开始菜单通过 WSLg 打开独立应用窗口。">
-
-从「开始」选择带 `(Ubuntu-DS)` 后缀的应用时，WSL 通过 WSLg 显示该窗口，无需先登录完整桌面。WSLg 自行管理底层 RDP 连接。这两个入口可以运行同一发行版中安装的应用，停止发行版会结束其中运行的应用。[单应用启动步骤](usage.md#直接打开一个-ubuntu-应用) · [微软 WSLg 架构](https://github.com/microsoft/wslg#wslgd)
+<img src="desktop-paths.svg" width="480" alt="控制台经本机端口 3393 进入 GNOME 桌面。PowerShell 通过 wsl.exe 打开 Ubuntu-DS 的终端。">
 
 ## Windows 桌面连接
 

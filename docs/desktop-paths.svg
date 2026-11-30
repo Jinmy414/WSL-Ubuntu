@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="380" height="234" viewBox="0 0 380 234" role="img" aria-labelledby="title desc">
-  <title id="title">完整 GNOME 桌面与 WSLg 单应用的连接路径</title>
-  <desc id="desc">桌面控制台通过 mstsc 连接 3393 端口的 IPv4 中继，中继转发到 IPv6 回环 3391 端口上的 GNOME 远程桌面服务。开始菜单通过 wslg.exe 启动 WSLg 应用窗口。</desc>
+  <title id="title">Ubuntu-DS 的桌面和终端入口</title>
+  <desc id="desc">桌面控制台通过 mstsc 连接 3393 端口的 IPv4 中继，中继转发到 IPv6 回环 3391 端口上的 GNOME 远程桌面服务。PowerShell 通过 wsl.exe 打开 Ubuntu-DS 的 Linux 终端。</desc>
   <style>
     text { font-family: "Segoe UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; text-anchor: middle; }
     .entry { fill: #783c26; }
@@ -24,12 +24,12 @@
   </g>
   <g class="label">
     <text x="90" y="33">桌面控制台</text>
-    <text x="290" y="33">Windows 开始菜单</text>
+    <text x="290" y="33">PowerShell</text>
   </g>
   <path class="arrow" d="M36 49v41m-4-5 4 5 4-5 M236 49v41m-4-5 4 5 4-5 M36 139v41m-4-5 4 5 4-5 M236 139v41m-4-5 4 5 4-5"/>
   <g class="hop">
     <text x="105" y="75">mstsc · 3393</text>
-    <text x="306" y="75">wslg.exe</text>
+    <text x="306" y="75">wsl.exe</text>
     <text x="105" y="165">IPv6 · 3391</text>
   </g>
   <g class="transport">
@@ -38,7 +38,7 @@
   </g>
   <g class="middle">
     <text x="90" y="123">IPv4 回环中继</text>
-    <text x="290" y="123">WSLg</text>
+    <text x="290" y="123">Ubuntu-DS</text>
   </g>
   <g class="result">
     <rect x="4" y="184" width="172" height="44" rx="8"/>
@@ -46,6 +46,6 @@
   </g>
   <g class="label">
     <text x="90" y="213">GNOME 桌面</text>
-    <text x="290" y="213">独立应用窗口</text>
+    <text x="290" y="213">Linux 终端</text>
   </g>
 </svg>

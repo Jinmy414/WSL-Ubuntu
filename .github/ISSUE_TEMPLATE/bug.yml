@@ -15,7 +15,7 @@ body:
       options:
         - 环境检查或安装
         - 完整 GNOME 桌面的 RDP 登录或重连
-        - Ubuntu-DS 终端
+        - 控制台工具栏的终端
         - Windows 代理同步
         - 控制台操作
         - 其他

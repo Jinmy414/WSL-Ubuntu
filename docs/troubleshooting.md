@@ -35,7 +35,7 @@ wsl.exe -d Ubuntu-DS -- journalctl --user -u ds-shell-headless.service --since "
 
 ## 独立应用提示无法打开显示
 
-从原工作站终端运行图形程序，若看到 `cannot open display`，在 PowerShell 运行 `wsl.exe --version` 查看 WSLg 版本。要使用原 GNOME 桌面中已经打开的窗口，请回到控制台。通过 WSLg 启动的独立窗口可按微软的图形应用指南检查。[微软 WSL 图形应用说明](https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/gui-apps)
+单独运行 Linux 图形程序，若看到 `cannot open display`，在 PowerShell 运行 `wsl.exe --version` 查看 WSLg 版本。要使用原 GNOME 桌面中已经打开的窗口，请回到控制台。通过 WSLg 启动的独立窗口可按微软的图形应用指南检查。[微软 WSL 图形应用说明](https://learn.microsoft.com/zh-cn/windows/wsl/tutorials/gui-apps)
 
 ## Ubuntu 应用的代理未生效
 

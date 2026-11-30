@@ -56,14 +56,4 @@ wsl.exe -d Ubuntu-DS-TarCheck -- ls -l /home
 
 若默认进入 root，可在 PowerShell 运行 `wsl.exe -d Ubuntu-DS-TarCheck -u 原Linux用户名`，将最后一项换成备份中已有的普通账号。进入副本后用 `id` 核对身份、用 `cd ~` 进入主目录，打开一份熟悉的文档核对内容和访问权限。结束时保存工作、输入 `exit`，再在 PowerShell 运行 `wsl.exe --terminate Ubuntu-DS-TarCheck` 停止这个副本。用 `wsl.exe --list --verbose` 确认副本显示为 `Stopped` 后，再打开原控制台。
 
-## 直接进入原工作站终端
-
-已经安装 Ubuntu-DS 时，在 Windows PowerShell 运行下面的命令。它会以该发行版的默认 Linux 用户打开终端，起始目录是该用户的主目录。
-
-```powershell
-wsl.exe -d Ubuntu-DS --cd ~
-```
-
-在终端运行 `whoami` 和 `pwd` 可以确认账号和目录，输入 `exit` 返回 Windows。需要操作原 GNOME 会话中已经打开的窗口时，请使用 **Ubuntu-DS Console**。
-
 [连接和网络排查](troubleshooting.md) · [返回项目首页](../README.md)

@@ -1,8 +1,8 @@
 # 工作原理
 
-Windows 控制台连接 Ubuntu-DS 中的 GNOME 桌面。PowerShell 可以直接打开同一发行版的 Linux 终端，访问该用户的项目和工具。[打开工作站终端](usage.md#直接进入原工作站终端)
+Windows 上的 Ubuntu-DS Console 通过本机回环地址连接 Ubuntu-DS 的 GNOME 桌面。[首次连接](installation.md#首次连接)
 
-<img src="desktop-paths.svg" width="480" alt="控制台经本机端口 3393 进入 GNOME 桌面。PowerShell 通过 wsl.exe 打开 Ubuntu-DS 的终端。">
+<img src="desktop-paths.svg" width="340" alt="Windows 远程桌面经本机 IPv4 中继连接 Ubuntu 中的 GNOME 桌面服务。">
 
 ## Windows 桌面连接
 

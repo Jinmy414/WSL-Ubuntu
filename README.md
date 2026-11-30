@@ -6,7 +6,7 @@
 
 **[下载 Windows 安装器](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.1/WSL-Ubuntu-2.2.1-Setup.exe)**　·　[下载 ZIP](https://github.com/Jinmy414/WSL-Ubuntu/releases/download/v2.2.1/WSL-Ubuntu-2.2.1-windows.zip)　·　[v2.2.1 发布说明与校验值](https://github.com/Jinmy414/WSL-Ubuntu/releases/tag/v2.2.1)
 
-[安装指南](docs/installation.md#使用安装向导) · [首次登录](docs/installation.md#首次连接) · [使用控制台](docs/usage.md) · [联系维护者](#联系)
+[安装指南](docs/installation.md#使用安装向导) · [首次登录](docs/installation.md#首次连接) · [控制台](docs/usage.md) · [联系维护者](#联系)
 
 <a href="docs/ubuntu-ds-console.png"><img src="docs/ubuntu-ds-console-preview.webp" width="100%" alt="Ubuntu-DS 控制台实拍：GNOME 桌面、左侧应用栏和窗口底部的资源状态栏。点击查看原图。"></a>
 
